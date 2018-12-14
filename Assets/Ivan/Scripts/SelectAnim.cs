@@ -14,9 +14,17 @@ public class SelectAnim : MonoBehaviour {
 	void Update () {
 	}
 
+	public void Entry()
+	{
+		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+			anim.SetTrigger("entry");
+	}
+
 	public void LeftPunch()
 	{
 		//play animation
+		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+			anim.SetTrigger("jab");
 	}
 
 	public void RightPunch()
@@ -32,6 +40,16 @@ public class SelectAnim : MonoBehaviour {
 	}
 
 	public void R_UpperCut()
+	{
+		//play animation
+	}
+
+	public void Ldodge()
+	{
+		//play animation
+	}
+
+	public void Rdodge()
 	{
 		//play animation
 	}
