@@ -11,8 +11,8 @@ public class GameManager : MonoBehaviour
     public bool IsGameRunning { get; private set; } = false;
 
     //------------------------------Players--------------------------------//
-    private PlayerBoxer player1;
-    private PlayerBoxer player2;
+    public PlayerBoxer Player1 { get; set; }
+    public PlayerBoxer Player2 { get; set; }
     private enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
 
