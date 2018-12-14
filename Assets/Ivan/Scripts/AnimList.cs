@@ -9,7 +9,7 @@ public class AnimList : MonoBehaviour {
 	[SerializeField] List<PlayAnimation> defList = new List<PlayAnimation>();
 	public enum Stage
 	{
-		ATTACK, DEFEND, PLAY, NEW
+		ATTACK, DEFEND, PLAY, NEW, WALK
 	};
 	Stage stage;
 
@@ -27,6 +27,8 @@ public class AnimList : MonoBehaviour {
 			break;
 			case Stage.DEFEND:
 			break;
+			case Stage.WALK:
+			break;
 			case Stage.PLAY:
 			PlayAnim();
 			break;
@@ -35,7 +37,7 @@ public class AnimList : MonoBehaviour {
 			break;
 		}
 	}
-
+	
 	public void AddAtkAnimation(PlayAnimation attack_Anim) 
 	{
 		atkList.Add(attack_Anim);

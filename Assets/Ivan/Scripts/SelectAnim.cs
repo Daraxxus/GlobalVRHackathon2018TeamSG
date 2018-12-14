@@ -5,13 +5,13 @@ using UnityEngine;
 public class SelectAnim : MonoBehaviour {
 
 	// Use this for initialization
+	[SerializeField] Animator anim;
 	void Start () {
-		
+		anim = GetComponent<Animator>();	
 	}
 	
 	// Update is called once per frame
 	void Update () {
-		
 	}
 
 	public void LeftPunch()
@@ -22,7 +22,8 @@ public class SelectAnim : MonoBehaviour {
 	public void RightPunch()
 	{
 		//play animation
-		Debug.Log("right punch of death");
+		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+			anim.SetTrigger("cross");
 	}
 
 	public void L_UpperCut()
