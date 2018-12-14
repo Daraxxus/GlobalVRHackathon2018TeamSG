@@ -3,25 +3,83 @@ using VRTK;
 
 public class MoveTracker : MonoBehaviour
 {
-    private VRTK_ControllerReference leftRef;
-    private VRTK_ControllerReference rightRef;
+    private readonly VRTK_ControllerReference leftRef;
+    private readonly VRTK_ControllerReference rightRef;
     [SerializeField] private float punchAngleSensitivity;
     [SerializeField] private float punchSpeedThreshhold;
+    [SerializeField] private float dodgeSensitivity;
 
-    private void Start()
+    [SerializeField] public BaseMove currentDetectedMove { get; private set; }
+    public BaseMove leftPunch;
+    public BaseMove rightPunch;
+    public BaseMove leftDodge;
+    public BaseMove rightDodge;
+    private Transform vrCamera;
+    private bool isAttackMode = false;
+    private bool initialised = false;
+
+    private void Initialise()
     {
-        leftRef = VRTK_ControllerReference.GetControllerReference(SDK_BaseController.ControllerHand.Left);
-        rightRef = VRTK_ControllerReference.GetControllerReference(SDK_BaseController.ControllerHand.Right);
+        vrCamera = VRTK_DeviceFinder.HeadsetCamera();
+
+        if (!vrCamera)
+            return;
+
+        initialised = true;
+    }
+    
+    private void Update()
+    {
+        if (!initialised)
+        {
+            Initialise();
+            return;
+        }
+
+        if (isAttackMode)
+        {
+            if (PunchDetected(SteamVR_Controller.Input(2).velocity))
+            {
+                currentDetectedMove = leftPunch;
+            }
+            else if (PunchDetected(SteamVR_Controller.Input(1).velocity))
+            {
+                currentDetectedMove = rightPunch;
+            }
+            else
+            {
+                currentDetectedMove = null;
+            }
+        }
+        else
+        {
+            float angle = vrCamera.localEulerAngles.z > 180 ? vrCamera.localEulerAngles.z - 360 : vrCamera.localEulerAngles.z;
+
+            if (angle > dodgeSensitivity)
+            {
+                currentDetectedMove = leftDodge;
+            }
+            else if (angle < -dodgeSensitivity)
+            {
+                currentDetectedMove = rightDodge;
+            }
+            else
+            {
+                currentDetectedMove = null;
+            }
+
+            Debug.Log(currentDetectedMove?.Move);
+        }
     }
 
     private bool PunchDetected(Vector3 moveVelocity)
     {
-        if(moveVelocity.magnitude > punchSpeedThreshhold)
+        if (moveVelocity.magnitude > punchSpeedThreshhold)
         {
             if (Vector3.Angle(moveVelocity, Vector3.forward) < punchAngleSensitivity)
             {
                 return true;
-            } 
+            }
         }
 
         return false;
