@@ -1,7 +1,10 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class Metronome : MonoBehaviour {
+public class Metronome : MonoBehaviour
+{
+    public static Metronome Instance { get; private set; }
+
     [SerializeField] private int beatPerMinute;
     public int BPM { get { return beatPerMinute; } }
 
@@ -10,21 +13,37 @@ public class Metronome : MonoBehaviour {
     /// <summary>
     /// Invoked when the beat is hit
     /// </summary>
-    public event OnBeatDown OnBeatDownEvent;
+    public static event OnBeatDown OnBeatDownEvent;
 
     private void Awake()
     {
-        StartMetronome();
+        if (Instance == null)
+            Instance = this;
+        else
+            Debug.LogError("You have two instance of " + this.name + " in this scene.");
+        
+        //StartMetronome();
     }
 
-    void StartMetronome ()
+    /// <summary>
+    /// Start metronome 
+    /// </summary>
+    public void StartMetronome()
     {
         StartCoroutine(Tick());
     }
 
-    IEnumerator Tick ()
+    /// <summary>
+    /// Stop Metronome 
+    /// </summary>
+    public void StopMetronome()
     {
-        yield return new WaitForSeconds(60.0f / (float) beatPerMinute);
+        StopAllCoroutines();
+    }
+
+    IEnumerator Tick()
+    {
+        yield return new WaitForSeconds(60.0f / (float)beatPerMinute);
 
         //Do Something on the beat
         OnBeatDownEvent();
