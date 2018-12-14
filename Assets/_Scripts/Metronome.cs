@@ -1,7 +1,8 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class Metronome : MonoBehaviour {
+public class Metronome : MonoBehaviour
+{
     [SerializeField] private int beatPerMinute;
     public int BPM { get { return beatPerMinute; } }
 
@@ -17,14 +18,19 @@ public class Metronome : MonoBehaviour {
         StartMetronome();
     }
 
-    void StartMetronome ()
+    public void StartMetronome()
     {
         StartCoroutine(Tick());
     }
 
-    IEnumerator Tick ()
+    public void StopMetronome()
     {
-        yield return new WaitForSeconds(60.0f / (float) beatPerMinute);
+        StopAllCoroutines();
+    }
+
+    IEnumerator Tick()
+    {
+        yield return new WaitForSeconds(60.0f / (float)beatPerMinute);
 
         //Do Something on the beat
         OnBeatDownEvent();
