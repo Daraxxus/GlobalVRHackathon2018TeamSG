@@ -1,24 +1,34 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Metronome : MonoBehaviour {
-    [SerializeField] private int beatPerMinute; 
+    [SerializeField] private int beatPerMinute;
     public int BPM { get { return beatPerMinute; } }
 
-    //time elapsed in seconds
-    private float timeElapsed = 0.0f; 
+    //Event call when beat is hit
+    public delegate void OnBeatDown();
+    /// <summary>
+    /// Invoked when the beat is hit
+    /// </summary>
+    public event OnBeatDown OnBeatDownEvent;
 
-    private void FixedUpdate()
+    private void Awake()
     {
-        timeElapsed += Time.deltaTime;
+        StartMetronome();
     }
 
-    public bool GetBeat ()
+    void StartMetronome ()
     {
-        float timeElapsedInMinutes = timeElapsed / 60.0f;
-        float beatTime = 1 / beatPerMinute;
+        StartCoroutine(Tick());
+    }
 
-        return timeElapsedInMinutes == beatTime;
+    IEnumerator Tick ()
+    {
+        yield return new WaitForSeconds(60.0f / (float) beatPerMinute);
+
+        //Do Something on the beat
+        OnBeatDownEvent();
+
+        StartCoroutine(Tick());
     }
 }
