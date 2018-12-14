@@ -60,7 +60,7 @@ public class GameManager : MonoBehaviour {
     }
 
     void GameLoop () {
-        //RunState ();
+        RunState ();
     }
 
     void RunState () {
