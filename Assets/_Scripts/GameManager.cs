@@ -6,8 +6,8 @@ public class GameManager : MonoBehaviour {
     public static GameManager Instance { get; private set; }
     public bool IsGameRunning { get; private set; } = false;
 
-    private Player player1;
-    private Player player2;
+    private PlayerBoxer player1;
+    private PlayerBoxer player2;
 
     //Attack = Attacking player perform actions
     //Defend = Defending player tries to copy actions
