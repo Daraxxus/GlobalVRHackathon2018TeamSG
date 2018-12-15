@@ -6,15 +6,18 @@ using UnityEngine;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallback, IPunObservable {
-    public int HP { get; set; }
-	[SerializeField] private Renderer mesh;
+	public int HP { get; set; }
 	private int playerNumber;
-    public MoveTracker MyMoveTracker { get; private set; }
+	public MoveTracker MyMoveTracker { get; private set; }
+	public SelectAnim MyAnim { get; private set; }
+	public SelectAnim FighterAnim { get; set; }
 
-    void Awake()
-    {
-        MyMoveTracker = GetComponent<MoveTracker>();
-    }
+	[SerializeField] private Renderer mesh;
+
+	void Awake () {
+		MyMoveTracker = GetComponent<MoveTracker> ();
+		MyAnim = GetComponent<SelectAnim> ();
+	}
 
 	public void OnPhotonInstantiate (PhotonMessageInfo info) {
 
@@ -31,7 +34,7 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		}
 		mesh.material.SetColor ("_Color", GetColor (playerNumber));
 		if (info.Sender.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber) {
-			Debug.Log (info.Sender.ActorNumber.ToString () + PhotonNetwork.LocalPlayer.ActorNumber.ToString ());
+			SpawnFighters (FindObjectOfType<PhotonManager> ().FighterSpawnPoints[playerNumber - 1]);
 			Hashtable newProps = new Hashtable { { PhotonManager.PLAYER_LOADED_LEVEL, true } };
 			PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
 		}
@@ -47,6 +50,17 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		Debug.Log (string.Format ("Player {0} did {1}.", playerNumber, newMove));
 		//Play Anim
 		GetComponent<SelectAnim> ().PlayAnim (newMove);
+	}
+
+	
+	public void PlayEntryOnNetwork () {
+		photonView.RPC ("NetworkEntry", RpcTarget.AllViaServer);
+	}
+
+	[PunRPC]
+	private void NetworkEntry () {
+		var time = GetComponent<SelectAnim> ().Entry();
+		if(PhotonNetwork.IsMasterClient) GameManager.Instance.entryTime = time;
 	}
 	private Color GetColor (int colorChoice) {
 		switch (colorChoice) {
@@ -71,20 +85,18 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		return Color.black;
 	}
 
-    public byte MoveToByte(MoveSet move)
-    {
-        return (byte)move;
-    }
+	public byte MoveToByte (MoveSet move) {
+		return (byte) move;
+	}
 
-    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
-    {
-        if (stream.IsWriting)
-        {
-            stream.SendNext(MoveToByte(MyMoveTracker.currentDetectedMove != null ? MyMoveTracker.currentDetectedMove.Move : MoveSet.Neutral));
-        }
-        else
-        {
-            MyMoveTracker.currentDetectedMove = MyMoveTracker.MoveSetToBaseMove((MoveSet)((byte)stream.ReceiveNext()));
-        }
-    }
+	public void SpawnFighters (Transform trans) {
+		PhotonNetwork.Instantiate ("Fighter", trans.position, trans.rotation, 0, new object[1] { playerNumber });
+	}
+	public void OnPhotonSerializeView (PhotonStream stream, PhotonMessageInfo info) {
+		if (stream.IsWriting) {
+			stream.SendNext (MoveToByte (MyMoveTracker.currentDetectedMove != null ? MyMoveTracker.currentDetectedMove.Move : MoveSet.Neutral));
+		} else {
+			MyMoveTracker.currentDetectedMove = MyMoveTracker.MoveSetToBaseMove ((MoveSet) ((byte) stream.ReceiveNext ()));
+		}
+	}
 }

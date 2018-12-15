@@ -3610,7 +3610,7 @@ MonoBehaviour:
   ObservedComponents:
   - {fileID: 114986293841630268}
   - {fileID: 114047183003046464}
-  viewIdField: 1
+  viewIdField: 0
   InstantiationId: 1
   isRuntimeInstantiated: 0
 --- !u!114 &114191541977515316
