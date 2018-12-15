@@ -111,6 +111,7 @@ namespace VRTK
             }
         }
 
+
         public virtual void OnActivationButtonReleased(ControllerInteractionEventArgs e)
         {
             if (ActivationButtonReleased != null)
