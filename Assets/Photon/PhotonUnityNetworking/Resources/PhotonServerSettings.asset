@@ -35,4 +35,5 @@ MonoBehaviour:
   - ToggleAttack
   - NetworkEntry
   - ResetPosition
+  - NetworkPlayerMove
   DisableAutoOpenWizard: 1
