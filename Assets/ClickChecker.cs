@@ -13,6 +13,10 @@ public class ClickChecker : MonoBehaviour
     {
         contEvt = GetComponent<VRTK_ControllerEvents>();
         pointer = GetComponent<VRTK_Pointer>();
+        if (lobby == null)
+        {
+            lobby = FindObjectOfType<EnterLobbyButton>();
+        }
     }
 
     // Update is called once per frame
