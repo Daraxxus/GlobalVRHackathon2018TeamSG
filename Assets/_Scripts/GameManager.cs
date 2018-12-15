@@ -350,7 +350,8 @@ public class GameManager : MonoBehaviourPunCallbacks {
         for (int i = 0; i < timeTillMatchStart; i++) {
             CountdownTimer = timeTillMatchStart - i;
             Debug.Log (CurrentTurnState + " " + (timeTillMatchStart - i));
-            //ding
+            //beep
+            AudioManager.Instance.PlayBeep();
             yield return new WaitForSeconds (1);
         }
 

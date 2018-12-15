@@ -6,6 +6,8 @@ public class AudioManager : Singleton<AudioManager> {
 
 	[SerializeField] AudioSource bell;
 	[SerializeField] List<AudioSource> audienceList;
+
+	[SerializeField] AudioSource beep;
 	int count = 1;
 	// Use this for initialization
 	void Start () {
@@ -31,5 +33,11 @@ public class AudioManager : Singleton<AudioManager> {
 				audience.Play();
 			audience.loop = true;
 		}
+	}
+
+	public void PlayBeep()
+	{
+		if(!beep.isPlaying)
+			beep.Play();
 	}
 }
