@@ -1,0 +1,97 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class EnterLobbyButton : MonoBehaviour {
+    [SerializeField] private GameObject lightCluster;
+    [SerializeField] private GameObject ring;
+    [SerializeField] private float scaleTime = 20.0f;
+
+    private Vector3 originalScale;
+    private float scaledFactor;
+
+    private bool isSelected = false;
+    private bool isScaling = false;
+
+    private void Awake()
+    {
+        originalScale = ring.transform.localScale;
+        scaledFactor = originalScale.x + 0.2f;
+    }
+
+    // Update is called once per frame
+    void Update () {
+		if (Input.GetKeyDown(KeyCode.X))
+        {
+            Selected();
+        }
+
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            DeSelected();
+        }
+
+        if (Input.GetKeyDown(KeyCode.V))
+        {
+            ChangeScene();
+        }
+	}
+
+    public void ChangeScene()
+    {
+        //Loads the Lobby Scene
+        if (isSelected)
+        {
+            SceneManager.LoadScene(1);
+        }
+    }
+
+    public void Selected()
+    {
+        isSelected = true;
+        lightCluster.SetActive(true);
+        if (isScaling)
+        {
+            StopAllCoroutines();
+            isScaling = false;
+        }
+        StartCoroutine(ScaleUp());
+    }
+
+    public void DeSelected()
+    {
+        isSelected = false;
+        lightCluster.SetActive(false);
+        if (isScaling)
+        {
+            StopAllCoroutines();
+            isScaling = false;
+        }
+        StartCoroutine(ScaleDown());
+    }
+
+    IEnumerator ScaleUp()
+    {
+        isScaling = true;
+        while (ring.transform.localScale.x != scaledFactor)
+        {
+            float x = Mathf.Lerp(ring.transform.localScale.x, scaledFactor, Time.deltaTime * scaleTime);
+            ring.transform.localScale = new Vector3(x, x, x);
+            yield return null;
+        }
+        isScaling = false;
+    }
+
+    IEnumerator ScaleDown()
+    {
+        isScaling = true;
+        while (ring.transform.localScale.x != originalScale.x)
+        {
+            float x = Mathf.Lerp(ring.transform.localScale.x, originalScale.x, Time.deltaTime * scaleTime);
+            ring.transform.localScale = new Vector3(x, x, x);
+            yield return null;
+        }
+        isScaling = false;
+    }
+}
