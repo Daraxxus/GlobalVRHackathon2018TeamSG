@@ -16,13 +16,37 @@ public class UIController : MonoBehaviour
     [SerializeField] private Image attackIcon;
     [SerializeField] private Image defendIcon;
     [SerializeField] private TextMeshProUGUI popupText;
+    
+    private PlayerBoxer localPlayer;
 
     private void Start()
     {
         if (instance == null)
         {
             instance = this;
+            return;
         }
+
+        Metronome.Instance.OnBeatDownEvent += OnTick;
+        GameManager.Instance.OnPlayerHealthChangeEvent += OnHpChanged;    
+    }
+
+    private void Update()
+    {
+        if (!localPlayer && GameManager.Instance?.Player1 && GameManager.Instance.Player2)
+        {
+            localPlayer = GameManager.Instance.Player1.photonView.IsMine ? GameManager.Instance.Player1 : GameManager.Instance.Player2;
+            return;
+        }
+
+        if(localPlayer != null)
+            UpdateMode(localPlayer.MyMoveTracker.isAttackMode);
+    }
+
+    private void OnDisable()
+    {
+        Metronome.Instance.OnBeatDownEvent -= OnTick;
+        GameManager.Instance.OnPlayerHealthChangeEvent -= OnHpChanged;
     }
 
     public void UpdateMode(bool isAttack)
@@ -37,6 +61,7 @@ public class UIController : MonoBehaviour
         defendIcon.enabled = false;
     }
 
+    [ContextMenu("TICKKKK")]
     public void OnTick()
     {
         circleAnim.SetTrigger("TICK");
@@ -46,6 +71,21 @@ public class UIController : MonoBehaviour
     public void DebugBar()
     {
         UpdateHpBar1(percent);
+    }
+
+    public void OnHpChanged(float perc, GameManager.Players player)
+    {
+        switch (player)
+        {
+            case GameManager.Players.Player1:
+                UpdateHpBar1(perc);
+                break;
+            case GameManager.Players.Player2:
+                UpdateBar2(perc);
+                break;
+            default:
+                break;
+        }
     }
 
     public void UpdateHpBar1(float perc)
