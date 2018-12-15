@@ -42,7 +42,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
     public int CountdownTimer = 0;
 
-    [HideInInspector] public float entryTime = 0;
+    public float entryTime = 3f;
 
     [SerializeField] private int timeTillMatchStart = 3;
     [SerializeField] private int timeForMatch = 5;
@@ -161,7 +161,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 ReadCurrentPlayerMove ();
                 //Record move everytime timer ticks
                 //After time, play ding
-                AudioManager.Instance.PlayBell();
+                AudioManager.Instance.PlayBell ();
                 break;
 
                 //Action = Boxer in rink fight each other with pre-determined actions
@@ -366,7 +366,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
-        AudioManager.Instance.PlayBell();
+        AudioManager.Instance.PlayBell ();
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome ();
@@ -392,7 +392,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
-        AudioManager.Instance.PlayBell();
+        AudioManager.Instance.PlayBell ();
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome ();
@@ -413,7 +413,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         Debug.Log ("Dingalinga action start");
         Player1.PlayEntryOnNetwork ();
         Player2.PlayEntryOnNetwork ();
-        yield return new WaitForSeconds(entryTime);
+        yield return new WaitForSeconds (entryTime);
 
         if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) {
             Debug.LogError ("One or more actions have either been not recorded or over recorded");
@@ -447,17 +447,22 @@ public class GameManager : MonoBehaviourPunCallbacks {
             isTimerRunning = false;
             AttackingPlayerMoves.Clear ();
             DefendingPlayerMoves.Clear ();
+
+            Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
+            Player2.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
             CurrentTurnState = TurnState.Neutral;
         } else {
             //If one player is KO-ed
             if (Player1.HP == 0) {
                 //if player 1 ko player 2 wins
                 WinningPlayers.Add (Players.Player2);
+                Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
             }
 
             if (Player2.HP == 0) {
                 //if player 2 ko player 1 wins
                 WinningPlayers.Add (Players.Player1);
+                Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
             }
 
             //move on to next round
@@ -480,7 +485,9 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
                 AttackingPlayerMoves.Clear ();
                 DefendingPlayerMoves.Clear ();
-
+                Debug.Log ("reset me pls");
+                Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
+                Player2.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
                 ResetHealth ();
                 //SwitchCurrentPlayer();
             }
