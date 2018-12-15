@@ -59,8 +59,8 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 
 	[PunRPC]
 	private void NetworkEntry () {
-		var time = GetComponent<SelectAnim> ().Entry();
-		if(PhotonNetwork.IsMasterClient) GameManager.Instance.entryTime = time;
+		var time = FighterAnim.Entry();
+		// if(PhotonNetwork.IsMasterClient) GameManager.Instance.entryTime = time;
 	}
 	private Color GetColor (int colorChoice) {
 		switch (colorChoice) {

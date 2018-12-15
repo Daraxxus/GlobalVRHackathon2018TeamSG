@@ -34,4 +34,5 @@ MonoBehaviour:
   - NetworkMove
   - ToggleAttack
   - NetworkEntry
+  - ResetPosition
   DisableAutoOpenWizard: 1

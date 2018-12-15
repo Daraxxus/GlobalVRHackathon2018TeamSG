@@ -722,7 +722,7 @@ AudioListener:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 669525602}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &669525604
 Camera:
   m_ObjectHideFlags: 0
@@ -1817,7 +1817,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   noOfRounds: 5
   CountdownTimer: 0
-  entryTime: 0
+  entryTime: 3
   timeTillMatchStart: 3
   timeForMatch: 5
   timeBetweenTurns: 1
