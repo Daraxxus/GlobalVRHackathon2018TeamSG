@@ -49,7 +49,19 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		MoveSet newMove = (MoveSet) moveByte;
 		Debug.Log (string.Format ("Player {0} did {1}.", playerNumber, newMove));
 		//Play Anim
-		GetComponent<SelectAnim> ().PlayAnim (newMove);
+		FighterAnim.PlayAnim (newMove);
+	}
+
+	public void PlayPlayerMoveOnNetwork (MoveSet move) {
+		photonView.RPC ("NetworkPlayerMove", RpcTarget.AllViaServer, (byte) move);
+	}
+
+	[PunRPC]
+	private void NetworkPlayerMove (byte moveByte) {
+		MoveSet newMove = (MoveSet) moveByte;
+		Debug.Log (string.Format ("Player {0} did {1}.", playerNumber, newMove));
+		//Play Anim
+		MyAnim.PlayAnim (newMove);
 	}
 
 	

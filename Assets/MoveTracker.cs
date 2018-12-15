@@ -1,9 +1,8 @@
-﻿using UnityEngine;
+﻿using Photon.Pun;
+using UnityEngine;
 using VRTK;
-using Photon.Pun;
 
-public class MoveTracker : MonoBehaviourPunCallbacks
-{
+public class MoveTracker : MonoBehaviourPunCallbacks {
     private readonly VRTK_ControllerReference leftRef;
     private readonly VRTK_ControllerReference rightRef;
     [SerializeField] private float punchAngleSensitivity;
@@ -21,32 +20,29 @@ public class MoveTracker : MonoBehaviourPunCallbacks
     private bool initialised = false;
     private bool moveChanged = false;
     private BaseMove prevMove;
-    
-    public void RPCAttackMode(bool value){
-        photonView.RPC("ToggleAttack", RpcTarget.All, value);
+
+    public void RPCAttackMode (bool value) {
+        photonView.RPC ("ToggleAttack", RpcTarget.All, value);
     }
 
     [PunRPC]
-    private void ToggleAttack(bool value){
+    private void ToggleAttack (bool value) {
         isAttackMode = value;
     }
-    private void Initialise()
-    {
-        vrCamera = VRTK_DeviceFinder.HeadsetCamera();
+    private void Initialise () {
+        vrCamera = VRTK_DeviceFinder.HeadsetCamera ();
 
         if (!vrCamera)
             return;
 
         initialised = true;
         vrCamera.root.transform.position = transform.position;
-        mesh.gameObject.SetActive(false);
+        mesh.gameObject.SetActive (false);
         prevMove = currentDetectedMove;
     }
 
-    public BaseMove MoveSetToBaseMove(MoveSet move)
-    {
-        switch (move)
-        {
+    public BaseMove MoveSetToBaseMove (MoveSet move) {
+        switch (move) {
             case MoveSet.RightPunch:
                 return rightPunch;
             case MoveSet.LeftPunch:
@@ -61,73 +57,52 @@ public class MoveTracker : MonoBehaviourPunCallbacks
 
         return null;
     }
-    
-    private void Update()
-    {
-        if (!photonView.IsMine)
-        {
+
+    private void Update () {
+        if (!photonView.IsMine) {
             return;
         }
 
-        if (!initialised)
-        {
-            Initialise();
+        if (!initialised) {
+            Initialise ();
             return;
         }
 
-        if (isAttackMode)
-        {
-            if (PunchDetected(SteamVR_Controller.Input(2).velocity))
-            {
+        if (isAttackMode) {
+            if (PunchDetected (SteamVR_Controller.Input (2).velocity) || Input.GetKey (KeyCode.A)) {
                 currentDetectedMove = leftPunch;
-            }
-            else if (PunchDetected(SteamVR_Controller.Input(1).velocity))
-            {
+            } else if (PunchDetected (SteamVR_Controller.Input (1).velocity) || Input.GetKey (KeyCode.D)) {
                 currentDetectedMove = rightPunch;
-            }
-            else
-            {
+            } else {
                 currentDetectedMove = null;
             }
-        }
-        else
-        {
+        } else {
             float angle = vrCamera.localEulerAngles.z > 180 ? vrCamera.localEulerAngles.z - 360 : vrCamera.localEulerAngles.z;
 
-            if (angle > dodgeSensitivity)
-            {
+            if (angle > dodgeSensitivity || Input.GetKey (KeyCode.Z)) {
                 currentDetectedMove = leftDodge;
-                Debug.Log(currentDetectedMove.Move);
-            }
-            else if (angle < -dodgeSensitivity)
-            {
+                //Debug.Log (currentDetectedMove.Move);
+            } else if (angle < -dodgeSensitivity || Input.GetKey (KeyCode.C)) {
                 currentDetectedMove = rightDodge;
-                Debug.Log(currentDetectedMove.Move);
-            }
-            else
-            {
+                //Debug.Log (currentDetectedMove.Move);
+            } else {
                 currentDetectedMove = null;
-                Debug.Log(currentDetectedMove?.Move);
+                //Debug.Log (currentDetectedMove?.Move);
             }
         }
 
-        if(prevMove != currentDetectedMove)
-        {
+        if (prevMove != currentDetectedMove) {
             prevMove = currentDetectedMove;
 
-            if(currentDetectedMove?.Move != MoveSet.Neutral)
-            {
+            if (currentDetectedMove?.Move != MoveSet.Neutral) {
                 //play anim
             }
         }
     }
 
-    private bool PunchDetected(Vector3 moveVelocity)
-    {
-        if (moveVelocity.magnitude > punchSpeedThreshhold)
-        {
-            if (Vector3.Angle(moveVelocity, Vector3.forward) < punchAngleSensitivity)
-            {
+    private bool PunchDetected (Vector3 moveVelocity) {
+        if (moveVelocity.magnitude > punchSpeedThreshhold) {
+            if (Vector3.Angle (moveVelocity, Vector3.forward) < punchAngleSensitivity) {
                 return true;
             }
         }
