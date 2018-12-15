@@ -17,7 +17,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
     public byte Version = 1;
 
     public Transform[] SpawnPoints;
-
+    public Transform[] FighterSpawnPoints;
     public void Start () {
         if (this.AutoConnect) {
             this.ConnectNow ();
