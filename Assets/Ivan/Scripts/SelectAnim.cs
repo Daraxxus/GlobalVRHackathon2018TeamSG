@@ -96,14 +96,19 @@ public class SelectAnim : MonoBehaviourPun {
 	[PunRPC]
 	public void VictoryAnim () {
 		//play animation
-		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle"))
+		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {
 			anim.SetTrigger ("win");
+			AudioManager.Instance.PlayWin ();
+		}
 	}
+
 	[PunRPC]
 	public void LoseAnim () {
 		//play animation
-		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle"))
+		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {
 			anim.SetTrigger ("lose");
+			AudioManager.Instance.PlayLose ();
+		}
 	}
 
 	public void RPCPlayHit () {

@@ -248,7 +248,7 @@ public class GameManager : MonoBehaviourPunCallbacks
     void RecordCurrentPlayerMove()
     {
         Debug.Log("Metronome tick");
-        AudioManager.Instance.PlayBell();
+        AudioManager.Instance.RPCPlayBell();
         moveToAdd = null;
 
         if (!isUnderPenalty)
@@ -412,7 +412,7 @@ public class GameManager : MonoBehaviourPunCallbacks
             CountdownTimer = timeTillMatchStart - i;
             Debug.Log(CurrentTurnState + " " + (timeTillMatchStart - i));
             //beep
-            AudioManager.Instance.PlayBeep();
+            AudioManager.Instance.RPCPlayBeep();
             yield return new WaitForSeconds(1);
         }
 
