@@ -161,7 +161,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 ReadCurrentPlayerMove ();
                 //Record move everytime timer ticks
                 //After time, play ding
-                AudioManager.Instance.PlayBell();
+                //AudioManager.Instance.PlayBell();
                 break;
 
                 //Action = Boxer in rink fight each other with pre-determined actions
@@ -214,6 +214,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
     void RecordCurrentPlayerMove () {
         Debug.Log ("Metronome tick");
+        AudioManager.Instance.PlayBell();
         moveToAdd = null;
 
         if (!isUnderPenalty) {
@@ -346,6 +347,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         for (int i = 0; i < timeTillMatchStart; i++) {
             CountdownTimer = timeTillMatchStart - i;
             Debug.Log (CurrentTurnState + " " + (timeTillMatchStart - i));
+            //ding
             yield return new WaitForSeconds (1);
         }
 
@@ -366,7 +368,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
-        AudioManager.Instance.PlayBell();
+        //AudioManager.Instance.PlayBell(); 
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome ();
@@ -392,7 +394,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
-        AudioManager.Instance.PlayBell();
+        //AudioManager.Instance.PlayBell();
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome ();
