@@ -227,7 +227,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         moveToAdd = null;
 
         if (!isUnderPenalty) {
-            StartCoroutine (RecordWithinTimeFrame ());
+            //StartCoroutine (RecordWithinTimeFrame ());
         } else {
             moveToAdd = moveSetsList.Neutral;
             AddPlayerMoveToList ();
@@ -373,6 +373,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         isTimerRunning = true;
         Metronome.Instance.StopMetronome ();
         Metronome.Instance.StartMetronome ();
+        AttackingPlayer = CurrentPlayer;
 
         Debug.Log ("Ding attack start " + CurrentPlayer);
         isReadingMove = true;
@@ -397,6 +398,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
         Metronome.Instance.StopMetronome ();
         Metronome.Instance.StartMetronome ();
+        DefendingPlayer = CurrentPlayer;
 
         Debug.Log ("Ding defense start " + CurrentPlayer);
         isReadingMove = true;

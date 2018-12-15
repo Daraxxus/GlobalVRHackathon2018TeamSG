@@ -87,24 +87,25 @@ public class MoveTracker : MonoBehaviourPunCallbacks
             if (angle > dodgeSensitivity)
             {
                 currentDetectedMove = leftDodge;
+                Debug.Log(currentDetectedMove.Move);
             }
             else if (angle < -dodgeSensitivity)
             {
                 currentDetectedMove = rightDodge;
+                Debug.Log(currentDetectedMove.Move);
             }
             else
             {
                 currentDetectedMove = null;
+                Debug.Log(currentDetectedMove?.Move);
             }
-
-            Debug.Log(currentDetectedMove?.Move);
         }
 
         if(prevMove != currentDetectedMove)
         {
             prevMove = currentDetectedMove;
 
-            if(currentDetectedMove.Move != MoveSet.Neutral)
+            if(currentDetectedMove?.Move != MoveSet.Neutral)
             {
                 //play anim
             }
