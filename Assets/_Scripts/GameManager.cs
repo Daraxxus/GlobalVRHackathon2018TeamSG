@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviourPunCallbacks {
     private Players AttackingPlayer = Players.Player1;
     private Players DefendingPlayer = Players.Player2;
     private List<Players> WinningPlayers = new List<Players> ();
+    public int p1Score = 0;
+    public int p2Score = 0;
 
     //------------------------------Turn States--------------------------------//
     //Attack = Attacking player perform actions
@@ -161,7 +163,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 ReadCurrentPlayerMove ();
                 //Record move everytime timer ticks
                 //After time, play ding
-                AudioManager.Instance.PlayBell ();
+                //AudioManager.Instance.PlayBell();
                 break;
 
                 //Action = Boxer in rink fight each other with pre-determined actions
@@ -214,6 +216,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
     void RecordCurrentPlayerMove () {
         Debug.Log ("Metronome tick");
+        AudioManager.Instance.PlayBell();
         moveToAdd = null;
 
         if (!isUnderPenalty) {
@@ -342,10 +345,12 @@ public class GameManager : MonoBehaviourPunCallbacks {
     IEnumerator NeutralState () {
         isTimerRunning = true;
 
+        TVController.instance?.StartSeq();
         //Wait for few seconds   
         for (int i = 0; i < timeTillMatchStart; i++) {
             CountdownTimer = timeTillMatchStart - i;
             Debug.Log (CurrentTurnState + " " + (timeTillMatchStart - i));
+            //ding
             yield return new WaitForSeconds (1);
         }
 
@@ -366,7 +371,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
-        AudioManager.Instance.PlayBell ();
+        //AudioManager.Instance.PlayBell(); 
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome ();
@@ -392,7 +397,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
-        AudioManager.Instance.PlayBell ();
+        //AudioManager.Instance.PlayBell();
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome ();
@@ -457,12 +462,16 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 //if player 1 ko player 2 wins
                 WinningPlayers.Add (Players.Player2);
                 Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
+                p2Score++;
+                ScoreBoard.instance.UpdateBoard(false, p2Score);
             }
 
             if (Player2.HP == 0) {
                 //if player 2 ko player 1 wins
                 WinningPlayers.Add (Players.Player1);
                 Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
+                p1Score++;
+                ScoreBoard.instance.UpdateBoard(true, p1Score);
             }
 
             //move on to next round

@@ -5,6 +5,7 @@ using UnityEngine;
 public class AudioManager : Singleton<AudioManager> {
 
 	[SerializeField] AudioSource bell;
+	[SerializeField] List<AudioSource> audienceList;
 	int count = 1;
 	// Use this for initialization
 	void Start () {
@@ -13,12 +14,22 @@ public class AudioManager : Singleton<AudioManager> {
 	
 	// Update is called once per frame
 	void Update () {
-
+		PlayAudience();
 	}
 
 	public void PlayBell()
 	{
 		if(!bell.isPlaying)
 			bell.Play();
+	}
+
+	public void PlayAudience()
+	{
+		foreach(AudioSource audience in audienceList)
+		{
+			if(!audience.isPlaying)
+				audience.Play();
+			audience.loop = true;
+		}
 	}
 }
