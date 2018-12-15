@@ -128,11 +128,11 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 switch (CurrentPlayer)
                 {
                     case Players.Player1:
-                        Player1.MyMoveTracker.isAttackMode = true;
+                        Player1.MyMoveTracker.RPCAttackMode(true);
                         break;
 
                     case Players.Player2:
-                        Player2.MyMoveTracker.isAttackMode = true;
+                        Player2.MyMoveTracker.RPCAttackMode(true);
                         break;
                 }
 
@@ -151,11 +151,11 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 switch (CurrentPlayer)
                 {
                     case Players.Player1:
-                        Player1.MyMoveTracker.isAttackMode = false;
+                        Player1.MyMoveTracker.RPCAttackMode(true);
                         break;
 
                     case Players.Player2:
-                        Player2.MyMoveTracker.isAttackMode = false;
+                        Player2.MyMoveTracker.RPCAttackMode(true);
                         break;
                 }
 
