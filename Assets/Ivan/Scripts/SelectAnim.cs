@@ -86,7 +86,11 @@ public class SelectAnim : MonoBehaviour {
 	{
 		//play animation
 		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+		{
 			anim.SetTrigger("hit");
+			AudioManager.Instance.PlayHit();
+		}
+		
 	}
 
 	public void VictoryAnim()
