@@ -17,6 +17,8 @@ public class MoveTracker : MonoBehaviour
     private Transform vrCamera;
     private bool isAttackMode = false;
     private bool initialised = false;
+    private bool moveChanged = false;
+    private BaseMove prevMove;
 
     private void Initialise()
     {

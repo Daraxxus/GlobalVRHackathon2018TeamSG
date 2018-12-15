@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
     //[SerializeField] private PlayerBoxer Player1;
     //[SerializeField] private PlayerBoxer Player2;
 
-    private enum Players { Player1, Player2 }
+    public enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
 
     private Players AttackingPlayer = Players.Player1;
@@ -75,11 +75,8 @@ public class GameManager : MonoBehaviour
     public MoveSets moveSetsList = new MoveSets();
 
     //------------------------------Health Change Delegates--------------------------------//
-    public delegate void OnPlayer1HealthChange();
-    public event OnPlayer1HealthChange OnPlayer1HealthChangeEvent;
-
-    public delegate void OnPlayer2HealthChange();
-    public event OnPlayer2HealthChange OnPlayer2HealthChangeEvent;
+    public delegate void OnPlayerHealthChange(int num, Players playerToChange);
+    public event OnPlayerHealthChange OnPlayerHealthChangeEvent;
 
 
     // Use this for initialization
@@ -239,12 +236,12 @@ public class GameManager : MonoBehaviour
                 {
                     case Players.Player1:
                         Player1.HP -= 1;
-                        OnPlayer1HealthChangeEvent();
+                        OnPlayerHealthChangeEvent(Player1.HP, Players.Player1);
                         break;
 
                     case Players.Player2:
                         Player2.HP -= 1;
-                        OnPlayer2HealthChangeEvent();
+                        OnPlayerHealthChangeEvent(Player2.HP, Players.Player2);
                         break;
 
                 }
