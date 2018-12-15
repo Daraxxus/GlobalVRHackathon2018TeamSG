@@ -8,6 +8,7 @@ public class TVController : MonoBehaviour
     public static TVController instance;
     [SerializeField] private List<TextMeshProUGUI> textMeshProUGUIs;
     [SerializeField] private List<TVTextItem> startingSeq;
+    [SerializeField] private List<GameObject> scoreBoards;
 
     private void Start()
     {
@@ -25,6 +26,14 @@ public class TVController : MonoBehaviour
         }
     }
 
+    private void SetUpBoards()
+    {
+        foreach(GameObject go in scoreBoards)
+        {
+            go.SetActive(true);
+        }
+    }
+
     [ContextMenu("GELSODKSODKSOD")]
     public void StartSeq()
     {
@@ -38,6 +47,8 @@ public class TVController : MonoBehaviour
             yield return new WaitForSeconds(tvItem.TextDelay);
             SetTVText(tvItem.Text);
         }
+
+        SetUpBoards();
     }
 }
 
