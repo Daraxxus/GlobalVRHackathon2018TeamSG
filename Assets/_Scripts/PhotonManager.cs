@@ -30,7 +30,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
         PhotonNetwork.ConnectUsingSettings ();
         PhotonNetwork.GameVersion = this.Version + "." + SceneManagerHelper.ActiveSceneBuildIndex;
     }
-
+    #region PunCallbacks
     public override void OnConnectedToMaster () {
         Hashtable newProps = new Hashtable { { PLAYER_LIVES, PLAYER_MAX_LIVES }, { PLAYER_READY, false }, { PLAYER_LOADED_LEVEL, false } };
         PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
@@ -47,32 +47,36 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
 
     public override void OnJoinedRoom () {
         PhotonNetwork.LocalPlayer.NickName = PhotonNetwork.IsMasterClient? "1": "2";
-        Hashtable newProps = new Hashtable { { PLAYER_LOADED_LEVEL, true } };
-        PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
+
+        // Dev code remove this later thanks
+        OnReadyButtonClicked ();
     }
     public override void OnDisconnected (DisconnectCause cause) { }
     public override void OnLeftRoom () { }
-    public override void OnPlayerEnteredRoom (Photon.Realtime.Player newPlayer) {}
+    public override void OnPlayerEnteredRoom (Photon.Realtime.Player newPlayer) { }
 
     public override void OnPlayerPropertiesUpdate (Photon.Realtime.Player target, Hashtable changedProps) {
         if (target.ActorNumber != -1) // Player not in room
         {
-            int noOfLoaded = 0;
+            int noOfReady = 0;
             foreach (Photon.Realtime.Player player in PhotonNetwork.PlayerList) {
-                object isPlayerLoaded;
-                if (changedProps.TryGetValue (PLAYER_LOADED_LEVEL, out isPlayerLoaded)) {
-                    noOfLoaded++;
+                object isPlayerReady;
+                if (changedProps.TryGetValue (PLAYER_READY, out isPlayerReady)) {
+                    noOfReady++;
                 }
             }
-            if (PhotonNetwork.IsMasterClient && noOfLoaded == 2) {
+            if (PhotonNetwork.IsMasterClient && noOfReady == 2) {
                 StartGame ();
             }
         }
     }
+    #endregion
 
-    public void SpawnPlayers () {
-        PhotonNetwork.Instantiate ("Player", SpawnPoints[PhotonNetwork.CurrentRoom.PlayerCount - 1].position, Quaternion.identity, 0);
+    public void OnReadyButtonClicked () {
+        Hashtable newProps = new Hashtable { { PLAYER_READY, true } };
+        PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
     }
+    
     public void StartGame () {
         GameManager.Instance.StartGame ();
         Debug.Log ("Start Game");
