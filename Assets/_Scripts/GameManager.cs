@@ -236,6 +236,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //Players GetWinner()
+    //{
+    //    Players Player1WinCount = 0;
+    //    if (WinningPlayers.Count != 0)
+    //    {
+    //        foreach (Players player in WinningPlayers)
+    //        {
+    //            if (player == Players.Player1)
+    //            {
+
+    //            }
+    //        }
+    //    }
+    //}
+
     //------------------------------Timer Stuff--------------------------------//
     IEnumerator RecordWithinTimeFrame()
     {
@@ -368,6 +383,7 @@ public class GameManager : MonoBehaviour
         currentRound++;
         if (currentRound > noOfRounds)
         {
+            //Debug.Log();
             Debug.Log("End game " + (currentRound - 1));
             IsGameRunning = false;
             isTimerRunning = false;

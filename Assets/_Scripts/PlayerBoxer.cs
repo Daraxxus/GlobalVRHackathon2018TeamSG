@@ -5,7 +5,7 @@ using Photon.Pun.UtilityScripts;
 using UnityEngine;
 
 public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallback {
-
+    public int HP { get; set; }
 	[SerializeField] private MeshRenderer mesh;
 	private int playerNumber;
 
