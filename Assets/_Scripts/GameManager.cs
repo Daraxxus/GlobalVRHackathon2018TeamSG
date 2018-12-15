@@ -314,12 +314,14 @@ public class GameManager : MonoBehaviourPunCallbacks
                 {
                     case Players.Player1:
                         Player1.HP -= 1;
+                        Player1.FighterAnim.GetComponent<PlayerFighter>().PlayDamaged();
                         if (OnPlayerHealthChangeEvent != null)
                             OnPlayerHealthChangeEvent(Player1.HP, Players.Player1);
                         break;
 
                     case Players.Player2:
                         Player2.HP -= 1;
+                        Player2.FighterAnim.GetComponent<PlayerFighter>().PlayDamaged();
                         if (OnPlayerHealthChangeEvent != null)
                             OnPlayerHealthChangeEvent(Player2.HP, Players.Player2);
                         break;
@@ -578,6 +580,8 @@ public class GameManager : MonoBehaviourPunCallbacks
                 AttackingPlayerMoves.Clear();
                 DefendingPlayerMoves.Clear();
                 Debug.Log("reset me pls");
+                Player1.FighterAnim.GetComponent<PlayerFighter>().StopDamaged();
+                Player2.FighterAnim.GetComponent<PlayerFighter>().StopDamaged();
                 Player1.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos();
                 Player2.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos();
                 ResetHealth();

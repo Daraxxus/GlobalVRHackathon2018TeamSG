@@ -36,4 +36,6 @@ MonoBehaviour:
   - NetworkEntry
   - ResetPosition
   - NetworkPlayerMove
+  - PlayDamaged
+  - StopDamaged
   DisableAutoOpenWizard: 1
