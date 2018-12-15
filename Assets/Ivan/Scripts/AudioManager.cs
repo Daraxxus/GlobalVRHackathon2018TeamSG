@@ -60,13 +60,13 @@ public class AudioManager : Singleton<AudioManager> {
 
 	public void PlayWin()
 	{
-		if(!win.isplaying)
+		if(!win.isPlaying)
 			win.Play();
 	}
 
 	public void PlayLose()
 	{
-		if(!lose.isplaying)
+		if(!lose.isPlaying)
 			lose.Play();
 	}
 }
