@@ -2,7 +2,7 @@
 using VRTK;
 using Photon.Pun;
 
-public class MoveTracker : MonoBehaviourPunCallbacks
+public class MoveTracker : MonoBehaviourPunCallbacks, IPunObservable
 {
     private readonly VRTK_ControllerReference leftRef;
     private readonly VRTK_ControllerReference rightRef;
@@ -21,6 +21,17 @@ public class MoveTracker : MonoBehaviourPunCallbacks
     private bool moveChanged = false;
     private BaseMove prevMove;
 
+    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+    {
+        if (stream.IsWriting)
+        {
+            stream.SendNext(isAttackMode? (byte)1 : (byte)0);
+        }
+        else
+        {
+            isAttackMode = (byte)stream.ReceiveNext() == 1? true: false;
+        }
+    }
     private void Initialise()
     {
         vrCamera = VRTK_DeviceFinder.HeadsetCamera();

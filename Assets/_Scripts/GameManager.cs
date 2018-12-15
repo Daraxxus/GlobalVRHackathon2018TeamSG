@@ -304,34 +304,34 @@ public class GameManager : MonoBehaviourPunCallbacks {
     {
         while (Metronome.Instance.Ticked)
         {
-            ////Add reference to player's move proccessor here
-            //if (Input.GetKeyDown(KeyCode.A))
-            //{
-            //    Debug.Log("A");
-            //    moveToAdd = moveSetsList.LeftPunch;
-            //    yield return null;
-            //}
+            //Add reference to player's move proccessor here
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+               Debug.Log("A");
+               moveToAdd = moveSetsList.LeftPunch;
+               yield return null;
+            }
 
-            //else if (Input.GetKeyDown(KeyCode.D))
-            //{
-            //    Debug.Log("D");
-            //    moveToAdd = moveSetsList.RightPunch;
-            //    yield return null;
-            //}
+            else if (Input.GetKeyDown(KeyCode.D))
+            {
+               Debug.Log("D");
+               moveToAdd = moveSetsList.RightPunch;
+               yield return null;
+            }
 
-            //else if (Input.GetKeyDown(KeyCode.Z))
-            //{
-            //    Debug.Log("Z");
-            //    moveToAdd = moveSetsList.LeftDodge;
-            //    yield return null;
-            //}
+            else if (Input.GetKeyDown(KeyCode.Z))
+            {
+               Debug.Log("Z");
+               moveToAdd = moveSetsList.LeftDodge;
+               yield return null;
+            }
 
-            //else if (Input.GetKeyDown(KeyCode.C))
-            //{
-            //    Debug.Log("C");
-            //    moveToAdd = moveSetsList.RightDodge;
-            //    yield return null;
-            //}
+            else if (Input.GetKeyDown(KeyCode.C))
+            {
+               Debug.Log("C");
+               moveToAdd = moveSetsList.RightDodge;
+               yield return null;
+            }
 
             switch (CurrentPlayer)
             {
