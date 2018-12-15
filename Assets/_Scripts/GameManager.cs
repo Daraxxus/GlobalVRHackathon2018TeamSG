@@ -243,7 +243,7 @@ public class GameManager : MonoBehaviourPunCallbacks
     void RecordCurrentPlayerMove()
     {
         Debug.Log("Metronome tick");
-        AudioManager.Instance.PlayMetronome();
+        AudioManager.Instance.RPCPlayMetronome();
         moveToAdd = null;
 
         if (!isUnderPenalty)
@@ -388,7 +388,7 @@ public class GameManager : MonoBehaviourPunCallbacks
             CountdownTimer = timeTillMatchStart - i;
             Debug.Log(CurrentTurnState + " " + (timeTillMatchStart - i));
             //beep
-            AudioManager.Instance.PlayBeep();
+            AudioManager.Instance.RPCPlayBeep();
             yield return new WaitForSeconds(1);
         }
 
@@ -400,10 +400,12 @@ public class GameManager : MonoBehaviourPunCallbacks
     IEnumerator AttackState()
     {
         isTimerRunning = true;
+
         Metronome.Instance.StopMetronome();
         Metronome.Instance.StartMetronome();
         AttackingPlayer = CurrentPlayer;
 
+        AudioManager.Instance.RPCPlayBell();
         Debug.Log("Ding attack start " + CurrentPlayer);
         AudioManager.Instance.PlayMetronome();
         isReadingMove = true;
@@ -411,7 +413,7 @@ public class GameManager : MonoBehaviourPunCallbacks
         yield return new WaitForSeconds(timeForMatch);
 
         //After time, play ding
-        //AudioManager.Instance.PlayBell(); 
+        AudioManager.Instance.RPCPlayBell();
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome();
@@ -427,18 +429,18 @@ public class GameManager : MonoBehaviourPunCallbacks
     IEnumerator DefendState()
     {
         isTimerRunning = true;
-
+        
         Metronome.Instance.StopMetronome();
         Metronome.Instance.StartMetronome();
         DefendingPlayer = CurrentPlayer;
-
+        AudioManager.Instance.RPCPlayBell();
         Debug.Log("Ding defense start " + CurrentPlayer);
         isReadingMove = true;
 
         yield return new WaitForSeconds(timeForMatch);
 
         //After time, play ding
-        //AudioManager.Instance.PlayBell();
+        AudioManager.Instance.RPCPlayBell();
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
         Metronome.Instance.StopMetronome();
@@ -457,7 +459,7 @@ public class GameManager : MonoBehaviourPunCallbacks
         {
             SetPlayerHealth();
         }
-
+        AudioManager.Instance.RPCPlayBell();
         Debug.Log("Dingalinga action start");
         Player1.PlayEntryOnNetwork();
         Player2.PlayEntryOnNetwork();
@@ -486,7 +488,7 @@ public class GameManager : MonoBehaviourPunCallbacks
             CheckMove(AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
             yield return new WaitForSeconds(2.0f);
         }
-
+        AudioManager.Instance.RPCPlayBell();
         Debug.Log("All actions have been done.");
 
         if (Player1.HP > 0 && Player2.HP > 0)
