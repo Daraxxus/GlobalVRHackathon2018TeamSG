@@ -30,13 +30,15 @@ public class MoveTracker : MonoBehaviourPunCallbacks {
         isAttackMode = value;
     }
     private void Initialise () {
+        
         vrCamera = VRTK_DeviceFinder.HeadsetCamera ();
 
         if (!vrCamera)
             return;
 
         initialised = true;
-        vrCamera.root.transform.position = transform.position;
+        VRTK_SDKManager.instance.loadedSetup.actualBoundaries.transform.SetPositionAndRotation(transform.position, transform.rotation);
+        //vrCamera.root.transform.position = transform.position;
         mesh.gameObject.SetActive (false);
         prevMove = currentDetectedMove;
     }
