@@ -540,6 +540,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 IsGameRunning = false;
                 isTimerRunning = false;
                 yield return new WaitForSeconds (5.0f);
+                PhotonNetwork.Disconnect();
                 SceneManager.LoadScene (0);
             } else {
                 AttackingPlayerMoves.Clear ();
