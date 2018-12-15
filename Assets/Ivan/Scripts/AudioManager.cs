@@ -8,9 +8,10 @@ public class AudioManager : Singleton<AudioManager> {
 	[SerializeField] List<AudioSource> audienceList;
 	[SerializeField] AudioSource beep;
 	[SerializeField] List<AudioSource> hitSoundList;
-
 	[SerializeField] AudioSource movement;
-	int count = 1;
+	[SerializeField] AudioSource win;
+	[SerializeField] AudioSource lose;
+	
 	// Use this for initialization
 	void Start () {
 		
@@ -55,5 +56,17 @@ public class AudioManager : Singleton<AudioManager> {
 	{
 		if(!movement.isPlaying)
 			movement.Play();
+	}
+
+	public void PlayWin()
+	{
+		if(!win.isplaying)
+			win.Play();
+	}
+
+	public void PlayLose()
+	{
+		if(!lose.isplaying)
+			lose.Play();
 	}
 }
