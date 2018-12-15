@@ -3627,6 +3627,7 @@ MonoBehaviour:
   punchAngleSensitivity: 50
   punchSpeedThreshhold: 1.5
   dodgeSensitivity: 20
+  mesh: {fileID: 4964127664697772}
   leftPunch: {fileID: 11400000, guid: 847509aac114e9a4fa664b34d2bd154c, type: 2}
   rightPunch: {fileID: 11400000, guid: b54795aaf1ebdd347b382a7534151a6f, type: 2}
   leftDodge: {fileID: 11400000, guid: 068f7ff3f65b421488a4a2d0a8588ea9, type: 2}

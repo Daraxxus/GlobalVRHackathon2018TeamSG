@@ -9,6 +9,7 @@ public class MoveTracker : MonoBehaviourPunCallbacks
     [SerializeField] private float punchAngleSensitivity;
     [SerializeField] private float punchSpeedThreshhold;
     [SerializeField] private float dodgeSensitivity;
+    [SerializeField] private Transform mesh;
 
     [SerializeField] public BaseMove currentDetectedMove { get; set; }
     public BaseMove leftPunch;
@@ -37,7 +38,8 @@ public class MoveTracker : MonoBehaviourPunCallbacks
             return;
 
         initialised = true;
-
+        vrCamera.parent.transform.position = transform.position;
+        mesh.gameObject.SetActive(false);
         prevMove = currentDetectedMove;
     }
 

@@ -1397,6 +1397,7 @@ MonoBehaviour:
   punchAngleSensitivity: 50
   punchSpeedThreshhold: 1.5
   dodgeSensitivity: 20
+  mesh: {fileID: 0}
   leftPunch: {fileID: 11400000, guid: 847509aac114e9a4fa664b34d2bd154c, type: 2}
   rightPunch: {fileID: 11400000, guid: b54795aaf1ebdd347b382a7534151a6f, type: 2}
   leftDodge: {fileID: 11400000, guid: 068f7ff3f65b421488a4a2d0a8588ea9, type: 2}
@@ -1696,7 +1697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d37c2cf88f7c59f4c8cf5d3812568143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  index: -1
+  index: 2
   origin: {fileID: 0}
 --- !u!114 &114738975211085148
 MonoBehaviour:
@@ -1930,7 +1931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d37c2cf88f7c59f4c8cf5d3812568143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  index: -1
+  index: 1
   origin: {fileID: 0}
 --- !u!114 &114967465513316542
 MonoBehaviour:
