@@ -32,4 +32,5 @@ MonoBehaviour:
   - Fire
   - RespawnSpaceship
   - NetworkMove
+  - ToggleAttack
   DisableAutoOpenWizard: 1
