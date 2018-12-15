@@ -1,7 +1,8 @@
 ﻿using UnityEngine;
 using VRTK;
+using Photon.Pun;
 
-public class MoveTracker : MonoBehaviour
+public class MoveTracker : MonoBehaviourPunCallbacks
 {
     private readonly VRTK_ControllerReference leftRef;
     private readonly VRTK_ControllerReference rightRef;
@@ -28,10 +29,17 @@ public class MoveTracker : MonoBehaviour
             return;
 
         initialised = true;
+
+        prevMove = currentDetectedMove;
     }
     
     private void Update()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
+
         if (!initialised)
         {
             Initialise();
@@ -71,6 +79,16 @@ public class MoveTracker : MonoBehaviour
             }
 
             Debug.Log(currentDetectedMove?.Move);
+        }
+
+        if(prevMove != currentDetectedMove)
+        {
+            prevMove = currentDetectedMove;
+
+            if(currentDetectedMove.Move != MoveSet.Neutral)
+            {
+                //play anim
+            }
         }
     }
 
