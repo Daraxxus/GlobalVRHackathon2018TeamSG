@@ -38,6 +38,7 @@ public class MoveTracker : MonoBehaviourPunCallbacks
             return;
 
         initialised = true;
+        vrCamera.parent.transform.position = transform.position;
         mesh.gameObject.SetActive(false);
         prevMove = currentDetectedMove;
     }
