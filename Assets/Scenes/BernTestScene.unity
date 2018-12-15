@@ -981,6 +981,21 @@ Prefab:
       propertyPath: m_LocalPosition.z
       value: -0.00000014196
       objectReference: {fileID: 0}
+    - target: {fileID: 224264631015104488, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+        type: 2}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224264631015104488, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+        type: 2}
+      propertyPath: m_AnchoredPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224264631015104488, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+        type: 2}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658, type: 2}
   m_IsPrefabAsset: 0
