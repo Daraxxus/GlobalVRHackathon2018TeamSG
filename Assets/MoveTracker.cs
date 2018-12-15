@@ -10,13 +10,13 @@ public class MoveTracker : MonoBehaviourPunCallbacks
     [SerializeField] private float punchSpeedThreshhold;
     [SerializeField] private float dodgeSensitivity;
 
-    [SerializeField] public BaseMove currentDetectedMove { get; private set; }
+    [SerializeField] public BaseMove currentDetectedMove { get; set; }
     public BaseMove leftPunch;
     public BaseMove rightPunch;
     public BaseMove leftDodge;
     public BaseMove rightDodge;
     private Transform vrCamera;
-    private bool isAttackMode = false;
+    public bool isAttackMode { get; set; } = false;
     private bool initialised = false;
     private bool moveChanged = false;
     private BaseMove prevMove;
@@ -31,6 +31,25 @@ public class MoveTracker : MonoBehaviourPunCallbacks
         initialised = true;
 
         prevMove = currentDetectedMove;
+    }
+
+    public BaseMove MoveSetToBaseMove(MoveSet move)
+    {
+        switch (move)
+        {
+            case MoveSet.RightPunch:
+                return rightPunch;
+            case MoveSet.LeftPunch:
+                return leftPunch;
+            case MoveSet.DodgeRight:
+                return rightDodge;
+            case MoveSet.DodgeLeft:
+                return leftDodge;
+            case MoveSet.Neutral:
+                break;
+        }
+
+        return null;
     }
     
     private void Update()

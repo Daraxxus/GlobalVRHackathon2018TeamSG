@@ -4,10 +4,16 @@ using Photon.Pun;
 using Photon.Pun.UtilityScripts;
 using UnityEngine;
 
-public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallback {
+public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallback, IPunObservable {
     public int HP { get; set; }
 	[SerializeField] private Renderer mesh;
 	private int playerNumber;
+    public MoveTracker MyMoveTracker { get; private set; }
+
+    void Awake()
+    {
+        MyMoveTracker = GetComponent<MoveTracker>();
+    }
 
 	public void OnPhotonInstantiate (PhotonMessageInfo info) {
 
@@ -58,4 +64,21 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 
 		return Color.black;
 	}
+
+    public byte MoveToByte(MoveSet move)
+    {
+        return (byte)move;
+    }
+
+    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+    {
+        if (stream.IsWriting)
+        {
+            stream.SendNext(MoveToByte(MyMoveTracker.currentDetectedMove.Move));
+        }
+        else
+        {
+            MyMoveTracker.currentDetectedMove = MyMoveTracker.MoveSetToBaseMove((MoveSet)stream.ReceiveNext());
+        }
+    }
 }

@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -20,8 +19,8 @@ public class GameManager : MonoBehaviour
     public enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
 
-    private Players AttackingPlayer = Players.Player1;
-    private Players DefendingPlayer = Players.Player2;
+    private readonly Players AttackingPlayer = Players.Player1;
+    private readonly Players DefendingPlayer = Players.Player2;
     private List<Players> WinningPlayers = new List<Players>();
 
     //------------------------------Turn States--------------------------------//
@@ -39,17 +38,17 @@ public class GameManager : MonoBehaviour
     private List<BaseMove> DefendingPlayerMoves = new List<BaseMove>();
 
     //------------------------------Timers--------------------------------//
-    [SerializeField] private int noOfRounds = 5;
+    [SerializeField] private readonly int noOfRounds = 5;
     private int currentRound = 1;
 
     public int CountdownTimer = 0;
 
-    [SerializeField] private int timeTillMatchStart = 3;
-    [SerializeField] private int timeForMatch = 5;
-    [SerializeField] private int timeBetweenTurns = 1;
-    [SerializeField] private int timeAfterMatch = 5;
-    [SerializeField] private float penaltyTime = 0.5f;
-    [SerializeField] private float timingWindow = 0.6f;
+    [SerializeField] private readonly int timeTillMatchStart = 3;
+    [SerializeField] private readonly int timeForMatch = 5;
+    [SerializeField] private readonly int timeBetweenTurns = 1;
+    [SerializeField] private readonly int timeAfterMatch = 5;
+    [SerializeField] private readonly float penaltyTime = 0.5f;
+    [SerializeField] private readonly float timingWindow = 0.6f;
 
     private bool isTimerRunning = false;
     private bool isUnderPenalty = false;
@@ -59,11 +58,11 @@ public class GameManager : MonoBehaviour
     [System.Serializable]
     public struct MoveSets
     {
-        [SerializeField] private BaseMove rightPunch;
-        [SerializeField] private BaseMove leftPunch;
-        [SerializeField] private BaseMove rightDodge;
-        [SerializeField] private BaseMove leftDodge;
-        [SerializeField] private BaseMove neutral;
+        [SerializeField] private readonly BaseMove rightPunch;
+        [SerializeField] private readonly BaseMove leftPunch;
+        [SerializeField] private readonly BaseMove rightDodge;
+        [SerializeField] private readonly BaseMove leftDodge;
+        [SerializeField] private readonly BaseMove neutral;
 
         public BaseMove RightPunch { get { return rightPunch; } }
         public BaseMove LeftPunch { get { return leftPunch; } }
@@ -83,9 +82,13 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         if (Instance == null)
+        {
             Instance = this;
+        }
         else
+        {
             Debug.LogError("You have two instance of " + this.name + " in this scene.");
+        }
 
         StartGame();
 
@@ -96,7 +99,9 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (IsGameRunning)
+        {
             GameLoop();
+        }
     }
 
     //------------------------------Game Loop--------------------------------//
@@ -121,13 +126,29 @@ public class GameManager : MonoBehaviour
             //Neutral = no actions, waiting for next round to start
             case TurnState.Neutral:
                 if (!isTimerRunning)
+                {
                     StartCoroutine(NeutralState());
+                }
+
                 break;
 
             //Attack = Attacking player perform actions
             case TurnState.Attack:
+                switch (CurrentPlayer)
+                {
+                    case Players.Player1:
+                        Player1.MyMoveTracker.isAttackMode = true;
+                        break;
+
+                    case Players.Player2:
+                        Player2.MyMoveTracker.isAttackMode = true;
+                        break;
+                }
+
                 if (!isTimerRunning)
+                {
                     StartCoroutine(AttackState());
+                }
 
                 ReadCurrentPlayerMove();
                 //Record move everytime timer ticks
@@ -136,8 +157,21 @@ public class GameManager : MonoBehaviour
 
             //Defend = Defending player tries to copy actions
             case TurnState.Defend:
+                switch (CurrentPlayer)
+                {
+                    case Players.Player1:
+                        Player1.MyMoveTracker.isAttackMode = false;
+                        break;
+
+                    case Players.Player2:
+                        Player2.MyMoveTracker.isAttackMode = false;
+                        break;
+                }
+
                 if (!isTimerRunning)
+                {
                     StartCoroutine(DefendState());
+                }
 
                 ReadCurrentPlayerMove();
                 //Record move everytime timer ticks
@@ -147,7 +181,10 @@ public class GameManager : MonoBehaviour
             //Action = Boxer in rink fight each other with pre-determined actions
             case TurnState.Action:
                 if (!isTimerRunning)
+                {
                     StartCoroutine(ActionState());
+                }
+
                 break;
         }
     }
@@ -172,7 +209,29 @@ public class GameManager : MonoBehaviour
                 if (!Metronome.Instance.Ticked)
                 {
                     if (!isUnderPenalty)
+                    {
                         StartCoroutine(Penalty());
+                    }
+                }
+            }
+
+            BaseMove move = null;
+
+            switch (CurrentPlayer)
+            {
+                case Players.Player1:
+                    move = Player1.MyMoveTracker.currentDetectedMove;
+                    break;
+                case Players.Player2:
+                    move = Player2.MyMoveTracker.currentDetectedMove;
+                    break;
+            }
+
+            if (move != null && !Metronome.Instance.Ticked)
+            {
+                if (!isUnderPenalty)
+                {
+                    StartCoroutine(Penalty());
                 }
             }
         }
@@ -276,40 +335,52 @@ public class GameManager : MonoBehaviour
     {
         while (Metronome.Instance.Ticked)
         {
-            //Add reference to player's move proccessor here
-            if (Input.GetKeyDown(KeyCode.A))
-            {
-                Debug.Log("A");
-                moveToAdd = moveSetsList.LeftPunch;
-                yield return null;
-            }
+            ////Add reference to player's move proccessor here
+            //if (Input.GetKeyDown(KeyCode.A))
+            //{
+            //    Debug.Log("A");
+            //    moveToAdd = moveSetsList.LeftPunch;
+            //    yield return null;
+            //}
 
-            else if (Input.GetKeyDown(KeyCode.D))
-            {
-                Debug.Log("D");
-                moveToAdd = moveSetsList.RightPunch;
-                yield return null;
-            }
+            //else if (Input.GetKeyDown(KeyCode.D))
+            //{
+            //    Debug.Log("D");
+            //    moveToAdd = moveSetsList.RightPunch;
+            //    yield return null;
+            //}
 
-            else if (Input.GetKeyDown(KeyCode.Z))
-            {
-                Debug.Log("Z");
-                moveToAdd = moveSetsList.LeftDodge;
-                yield return null;
-            }
+            //else if (Input.GetKeyDown(KeyCode.Z))
+            //{
+            //    Debug.Log("Z");
+            //    moveToAdd = moveSetsList.LeftDodge;
+            //    yield return null;
+            //}
 
-            else if (Input.GetKeyDown(KeyCode.C))
+            //else if (Input.GetKeyDown(KeyCode.C))
+            //{
+            //    Debug.Log("C");
+            //    moveToAdd = moveSetsList.RightDodge;
+            //    yield return null;
+            //}
+
+            switch (CurrentPlayer)
             {
-                Debug.Log("C");
-                moveToAdd = moveSetsList.RightDodge;
-                yield return null;
+                case Players.Player1:
+                    moveToAdd = Player1.MyMoveTracker.currentDetectedMove;
+                    break;
+                case Players.Player2:
+                    moveToAdd = Player2.MyMoveTracker.currentDetectedMove;
+                    break;
             }
 
             yield return null;
         }
 
         if (moveToAdd == null)
+        {
             moveToAdd = moveSetsList.Neutral;
+        }
 
         AddPlayerMoveToList();
     }
@@ -382,10 +453,18 @@ public class GameManager : MonoBehaviour
     IEnumerator ActionState()
     {
         isTimerRunning = true;
-        if (Player1.HP == 0 && Player2.HP == 0) SetPlayerHealth();
+        if (Player1.HP == 0 && Player2.HP == 0)
+        {
+            SetPlayerHealth();
+        }
+
         Debug.Log("Dingalinga action start");
 
-        if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError("One or more actions have either been not recorded or over recorded");
+        if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count)
+        {
+            Debug.LogError("One or more actions have either been not recorded or over recorded");
+        }
+
         for (int i = 0; i < AttackingPlayerMoves.Count; i++)
         {
             Debug.Log(AttackingPlayerMoves[i].Move + " goes against " + DefendingPlayerMoves[i].Move);
@@ -428,7 +507,10 @@ public class GameManager : MonoBehaviour
             //if next round exceeds total number of rounds 
             if (currentRound > noOfRounds)
             {
-                if (WinningPlayers.Count == 0) Debug.LogError("Something has gone horribly wrong.");
+                if (WinningPlayers.Count == 0)
+                {
+                    Debug.LogError("Something has gone horribly wrong.");
+                }
 
                 Players winningPlayer = GetWinner();
                 Debug.Log("Congrats " + winningPlayer + "!");
