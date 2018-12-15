@@ -426,7 +426,43 @@ public class GameManager : MonoBehaviourPunCallbacks {
             }
 
             CheckMove (AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
-            yield return new WaitForSeconds (2.0f);
+
+            float attackerLength = 1f;
+            switch (AttackingPlayerMoves[i].Move) {
+                case MoveSet.RightPunch:
+                    attackerLength = 1f;
+                    break;
+                case MoveSet.LeftPunch:
+                    attackerLength = 1.4f;
+                    break;
+                case MoveSet.DodgeLeft:
+                    attackerLength = 0.7f;
+                    break;
+                case MoveSet.DodgeRight:
+                    attackerLength = 0.7f;
+                    break;
+                case MoveSet.Neutral:
+                    break;
+            }
+            float defenderLength = 1f;
+            switch (DefendingPlayerMoves[i].Move) {
+                case MoveSet.RightPunch:
+                    defenderLength = 1f;
+                    break;
+                case MoveSet.LeftPunch:
+                    defenderLength = 1.4f;
+                    break;
+                case MoveSet.DodgeLeft:
+                    defenderLength = 0.7f;
+                    break;
+                case MoveSet.DodgeRight:
+                    defenderLength = 0.7f;
+                    break;
+                case MoveSet.Neutral:
+
+                    break;
+            }
+            yield return new WaitForSeconds ((attackerLength > defenderLength? attackerLength : defenderLength) + 0.3f);
         }
         AudioManager.Instance.RPCPlayBell ();
         Debug.Log ("All actions have been done.");
