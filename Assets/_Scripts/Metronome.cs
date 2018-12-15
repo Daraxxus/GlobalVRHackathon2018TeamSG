@@ -12,7 +12,7 @@ public class Metronome : MonoBehaviour
 
     [SerializeField] private float timingWindow = 0.01f;
 
-    [SerializeField] private GameObject testCube;
+   // [SerializeField] private GameObject testCube;
 
     //Event call when beat is hit
     public delegate void OnBeatDown();
@@ -44,18 +44,18 @@ public class Metronome : MonoBehaviour
     {
         StopAllCoroutines();
         Ticked = false;
-        testCube.SetActive(false);
+        //testCube.SetActive(false);
     }
 
     IEnumerator Tick()
     {
         Ticked = false;
-        testCube.SetActive(true);
+        //testCube.SetActive(true);
 
         yield return new WaitForSeconds(60.0f / (float)beatPerMinute);
 
         Ticked = true;
-        testCube.SetActive(false);
+        //testCube.SetActive(false);
 
         //Do Something on the beat
         OnBeatDownEvent();

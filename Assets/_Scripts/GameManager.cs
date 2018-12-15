@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
 using UnityEngine;
-
-public class GameManager : MonoBehaviour
-{
+public class GameManager : MonoBehaviourPunCallbacks {
     //------------------------------Singleton--------------------------------//
     public static GameManager Instance { get; private set; }
 
@@ -22,7 +21,7 @@ public class GameManager : MonoBehaviour
 
     private Players AttackingPlayer = Players.Player1;
     private Players DefendingPlayer = Players.Player2;
-    private List<Players> WinningPlayers = new List<Players>();
+    private List<Players> WinningPlayers = new List<Players> ();
 
     //------------------------------Turn States--------------------------------//
     //Attack = Attacking player perform actions
@@ -35,8 +34,8 @@ public class GameManager : MonoBehaviour
     //------------------------------Recorded Moves--------------------------------//
     private BaseMove moveToAdd = null;
 
-    private List<BaseMove> AttackingPlayerMoves = new List<BaseMove>();
-    private List<BaseMove> DefendingPlayerMoves = new List<BaseMove>();
+    private List<BaseMove> AttackingPlayerMoves = new List<BaseMove> ();
+    private List<BaseMove> DefendingPlayerMoves = new List<BaseMove> ();
 
     //------------------------------Timers--------------------------------//
     [SerializeField] private int noOfRounds = 5;
@@ -57,8 +56,7 @@ public class GameManager : MonoBehaviour
 
     //------------------------------MoveSets Struct for Test--------------------------------//
     [System.Serializable]
-    public struct MoveSets
-    {
+    public struct MoveSets {
         [SerializeField] private BaseMove rightPunch;
         [SerializeField] private BaseMove leftPunch;
         [SerializeField] private BaseMove rightDodge;
@@ -72,138 +70,121 @@ public class GameManager : MonoBehaviour
         public BaseMove Neutral { get { return neutral; } }
     }
 
-    public MoveSets moveSetsList = new MoveSets();
+    public MoveSets moveSetsList = new MoveSets ();
 
     //------------------------------Health Change Delegates--------------------------------//
-    public delegate void OnPlayerHealthChange(int num, Players playerToChange);
+    public delegate void OnPlayerHealthChange (int num, Players playerToChange);
     public event OnPlayerHealthChange OnPlayerHealthChangeEvent;
 
-
     // Use this for initialization
-    void Awake()
-    {
+    void Awake () {
         if (Instance == null)
             Instance = this;
         else
-            Debug.LogError("You have two instance of " + this.name + " in this scene.");
+            Debug.LogError ("You have two instance of " + this.name + " in this scene.");
 
-        StartGame();
+       // StartGame ();
 
         Metronome.Instance.OnBeatDownEvent += RecordCurrentPlayerMove;
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        if (IsGameRunning)
-            GameLoop();
+    void Update () {
+        if (PhotonNetwork.IsMasterClient) {
+            if (IsGameRunning)
+                GameLoop ();
+        }
     }
 
     //------------------------------Game Loop--------------------------------//
-    public void StartGame()
-    {
+    public void StartGame () {
         IsGameRunning = true;
         CurrentTurnState = TurnState.Neutral;
         currentRound = 1;
-        WinningPlayers.Clear();
-        ResetHealth();
+        WinningPlayers.Clear ();
+        ResetHealth ();
     }
 
-    void GameLoop()
-    {
-        RunState();
+    void GameLoop () {
+        RunState ();
     }
 
-    void RunState()
-    {
-        switch (CurrentTurnState)
-        {
+    void RunState () {
+        switch (CurrentTurnState) {
             //Neutral = no actions, waiting for next round to start
             case TurnState.Neutral:
                 if (!isTimerRunning)
-                    StartCoroutine(NeutralState());
+                    StartCoroutine (NeutralState ());
                 break;
 
-            //Attack = Attacking player perform actions
+                //Attack = Attacking player perform actions
             case TurnState.Attack:
                 if (!isTimerRunning)
-                    StartCoroutine(AttackState());
+                    StartCoroutine (AttackState ());
 
-                ReadCurrentPlayerMove();
+                ReadCurrentPlayerMove ();
                 //Record move everytime timer ticks
                 //if move was made when timer didnt tick, penalty no recording for the next 0.5s
                 break;
 
-            //Defend = Defending player tries to copy actions
+                //Defend = Defending player tries to copy actions
             case TurnState.Defend:
                 if (!isTimerRunning)
-                    StartCoroutine(DefendState());
+                    StartCoroutine (DefendState ());
 
-                ReadCurrentPlayerMove();
+                ReadCurrentPlayerMove ();
                 //Record move everytime timer ticks
                 //After time, play ding
                 break;
 
-            //Action = Boxer in rink fight each other with pre-determined actions
+                //Action = Boxer in rink fight each other with pre-determined actions
             case TurnState.Action:
                 if (!isTimerRunning)
-                    StartCoroutine(ActionState());
+                    StartCoroutine (ActionState ());
                 break;
         }
     }
 
-    void SwitchCurrentPlayer()
-    {
+    void SwitchCurrentPlayer () {
         CurrentPlayer++;
-        if ((int)CurrentPlayer > 1)
-        {
+        if ((int) CurrentPlayer > 1) {
             CurrentPlayer = 0;
         }
     }
 
     //------------------------------Move Recording--------------------------------//
-    void ReadCurrentPlayerMove()
-    {
-        if (isReadingMove)
-        {
+    void ReadCurrentPlayerMove () {
+        if (isReadingMove) {
             //Add reference to player's move proccessor here
-            if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.Z) || Input.GetKeyDown(KeyCode.D))
-            {
-                if (!Metronome.Instance.Ticked)
-                {
+            if (Input.GetKeyDown (KeyCode.A) || Input.GetKeyDown (KeyCode.D) || Input.GetKeyDown (KeyCode.Z) || Input.GetKeyDown (KeyCode.D)) {
+                if (!Metronome.Instance.Ticked) {
                     if (!isUnderPenalty)
-                        StartCoroutine(Penalty());
+                        StartCoroutine (Penalty ());
                 }
             }
         }
     }
 
-    void RecordCurrentPlayerMove()
-    {
-        Debug.Log("Metronome tick");
+    void RecordCurrentPlayerMove () {
+        Debug.Log ("Metronome tick");
         moveToAdd = null;
 
-        if (!isUnderPenalty)
-        {
-            StartCoroutine(RecordWithinTimeFrame());
-        }
-        else
-        {
+        if (!isUnderPenalty) {
+            StartCoroutine (RecordWithinTimeFrame ());
+        } else {
             moveToAdd = moveSetsList.Neutral;
-            AddPlayerMoveToList();
+            AddPlayerMoveToList ();
         }
     }
 
-    void AddPlayerMoveToList()
-    {
-        switch (CurrentTurnState)
-        {
+    void AddPlayerMoveToList () {
+        switch (CurrentTurnState) {
             case TurnState.Attack:
-                AttackingPlayerMoves.Add(moveToAdd);
+                AttackingPlayerMoves.Add (moveToAdd);
                 break;
 
             case TurnState.Defend:
-                DefendingPlayerMoves.Add(moveToAdd);
+                DefendingPlayerMoves.Add (moveToAdd);
                 break;
 
             case TurnState.Neutral:
@@ -212,36 +193,32 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void SetPlayerHealth()
-    {
+    void SetPlayerHealth () {
         Player1.HP = AttackingPlayerMoves.Count;
         Player2.HP = DefendingPlayerMoves.Count;
     }
 
-    void ResetHealth()
-    {
+    void ResetHealth () {
         Player1.HP = 0;
         Player2.HP = 0;
     }
 
-    void CheckMove(BaseMove attackingMove, BaseMove defendingMove)
-    {
+    void CheckMove (BaseMove attackingMove, BaseMove defendingMove) {
         //check if attacking player's move is countered by the defending player
-        if (attackingMove.CounterMove != MoveSet.Neutral)
-        {
+        if (attackingMove.CounterMove != MoveSet.Neutral) {
             //if it is not countered, deal damage to defending player
-            if (defendingMove.Move != attackingMove.CounterMove)
-            {
-                switch (DefendingPlayer)
-                {
+            if (defendingMove.Move != attackingMove.CounterMove) {
+                switch (DefendingPlayer) {
                     case Players.Player1:
                         Player1.HP -= 1;
-                        OnPlayerHealthChangeEvent(Player1.HP, Players.Player1);
+                        if(OnPlayerHealthChangeEvent != null)
+                        OnPlayerHealthChangeEvent (Player1.HP, Players.Player1);
                         break;
 
                     case Players.Player2:
                         Player2.HP -= 1;
-                        OnPlayerHealthChangeEvent(Player2.HP, Players.Player2);
+                        if(OnPlayerHealthChangeEvent != null)
+                        OnPlayerHealthChangeEvent (Player2.HP, Players.Player2);
                         break;
 
                 }
@@ -249,58 +226,40 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    Players GetWinner()
-    {
+    Players GetWinner () {
         Players Player1WinCount = 0;
-        foreach (Players player in WinningPlayers)
-        {
-            if (player == Players.Player1)
-            {
+        foreach (Players player in WinningPlayers) {
+            if (player == Players.Player1) {
                 Player1WinCount += 1;
             }
         }
 
-        if (Player1WinCount > WinningPlayers.Count - Player1WinCount)
-        {
+        if (Player1WinCount > WinningPlayers.Count - Player1WinCount) {
             return Players.Player1;
-        }
-        else
-        {
+        } else {
             return Players.Player2;
 
         }
     }
 
     //------------------------------Timer Stuff--------------------------------//
-    IEnumerator RecordWithinTimeFrame()
-    {
-        while (Metronome.Instance.Ticked)
-        {
+    IEnumerator RecordWithinTimeFrame () {
+        while (Metronome.Instance.Ticked) {
             //Add reference to player's move proccessor here
-            if (Input.GetKeyDown(KeyCode.A))
-            {
-                Debug.Log("A");
+            if (Input.GetKeyDown (KeyCode.A)) {
+                Debug.Log ("A");
                 moveToAdd = moveSetsList.LeftPunch;
                 yield return null;
-            }
-
-            else if (Input.GetKeyDown(KeyCode.D))
-            {
-                Debug.Log("D");
+            } else if (Input.GetKeyDown (KeyCode.D)) {
+                Debug.Log ("D");
                 moveToAdd = moveSetsList.RightPunch;
                 yield return null;
-            }
-
-            else if (Input.GetKeyDown(KeyCode.Z))
-            {
-                Debug.Log("Z");
+            } else if (Input.GetKeyDown (KeyCode.Z)) {
+                Debug.Log ("Z");
                 moveToAdd = moveSetsList.LeftDodge;
                 yield return null;
-            }
-
-            else if (Input.GetKeyDown(KeyCode.C))
-            {
-                Debug.Log("C");
+            } else if (Input.GetKeyDown (KeyCode.C)) {
+                Debug.Log ("C");
                 moveToAdd = moveSetsList.RightDodge;
                 yield return null;
             }
@@ -311,19 +270,17 @@ public class GameManager : MonoBehaviour
         if (moveToAdd == null)
             moveToAdd = moveSetsList.Neutral;
 
-        AddPlayerMoveToList();
+        AddPlayerMoveToList ();
     }
 
-    IEnumerator NeutralState()
-    {
+    IEnumerator NeutralState () {
         isTimerRunning = true;
 
         //Wait for few seconds   
-        for (int i = 0; i < timeTillMatchStart; i++)
-        {
+        for (int i = 0; i < timeTillMatchStart; i++) {
             CountdownTimer = timeTillMatchStart - i;
-            Debug.Log(CurrentTurnState + " " + (timeTillMatchStart - i));
-            yield return new WaitForSeconds(1);
+            Debug.Log (CurrentTurnState + " " + (timeTillMatchStart - i));
+            yield return new WaitForSeconds (1);
         }
 
         //CurrentTurnState++ <- goes into attack
@@ -331,130 +288,117 @@ public class GameManager : MonoBehaviour
         isTimerRunning = false;
     }
 
-    IEnumerator AttackState()
-    {
+    IEnumerator AttackState () {
         isTimerRunning = true;
-        Metronome.Instance.StopMetronome();
-        Metronome.Instance.StartMetronome();
+        Metronome.Instance.StopMetronome ();
+        Metronome.Instance.StartMetronome ();
 
-        Debug.Log("Ding attack start " + CurrentPlayer);
+        Debug.Log ("Ding attack start " + CurrentPlayer);
         isReadingMove = true;
 
-        yield return new WaitForSeconds(timeForMatch);
+        yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
-        Metronome.Instance.StopMetronome();
-        Debug.Log("Ding attack end");
-        yield return new WaitForSeconds(timeBetweenTurns);
+        Metronome.Instance.StopMetronome ();
+        Debug.Log ("Ding attack end");
+        yield return new WaitForSeconds (timeBetweenTurns);
 
         //CurrentTurnState++ <- goes into defend
         CurrentTurnState = TurnState.Defend;
         isTimerRunning = false;
-        SwitchCurrentPlayer();
+        SwitchCurrentPlayer ();
     }
 
-    IEnumerator DefendState()
-    {
+    IEnumerator DefendState () {
         isTimerRunning = true;
 
-        Metronome.Instance.StopMetronome();
-        Metronome.Instance.StartMetronome();
+        Metronome.Instance.StopMetronome ();
+        Metronome.Instance.StartMetronome ();
 
-        Debug.Log("Ding defense start " + CurrentPlayer);
+        Debug.Log ("Ding defense start " + CurrentPlayer);
         isReadingMove = true;
 
-        yield return new WaitForSeconds(timeForMatch);
+        yield return new WaitForSeconds (timeForMatch);
 
         //After time, play ding
         //Each turn lasts roughly 5-10s
         isReadingMove = false;
-        Metronome.Instance.StopMetronome();
-        Debug.Log("Ding defense end");
-        yield return new WaitForSeconds(timeBetweenTurns);
+        Metronome.Instance.StopMetronome ();
+        Debug.Log ("Ding defense end");
+        yield return new WaitForSeconds (timeBetweenTurns);
 
         //CurrentTurnState++ <- goes into defend
         CurrentTurnState = TurnState.Action;
         isTimerRunning = false;
     }
 
-    IEnumerator ActionState()
-    {
+    IEnumerator ActionState () {
         isTimerRunning = true;
-        if (Player1.HP == 0 && Player2.HP == 0) SetPlayerHealth();
-        Debug.Log("Dingalinga action start");
+        if (Player1.HP == 0 && Player2.HP == 0) SetPlayerHealth ();
+        Debug.Log ("Dingalinga action start");
 
-        if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError("One or more actions have either been not recorded or over recorded");
-        for (int i = 0; i < AttackingPlayerMoves.Count; i++)
-        {
-            Debug.Log(AttackingPlayerMoves[i].Move + " goes against " + DefendingPlayerMoves[i].Move);
-            CheckMove(AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
-            yield return new WaitForSeconds(1);
+        if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError ("One or more actions have either been not recorded or over recorded");
+        for (int i = 0; i < AttackingPlayerMoves.Count; i++) {
+            Debug.Log (AttackingPlayerMoves[i].Move + " goes against " + DefendingPlayerMoves[i].Move);
+            CheckMove (AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
+            yield return new WaitForSeconds (1);
         }
 
-        Debug.Log("All actions have been done.");
+        Debug.Log ("All actions have been done.");
 
-        if (Player1.HP != 0 || Player2.HP != 0)
-        {
+        if (Player1.HP != 0 || Player2.HP != 0) {
             //if no player is KO-ed yet
             //switch player
             //set turn to attack again
 
             //SwitchCurrentPlayer();
             isTimerRunning = false;
-            AttackingPlayerMoves.Clear();
-            DefendingPlayerMoves.Clear();
+            AttackingPlayerMoves.Clear ();
+            DefendingPlayerMoves.Clear ();
             CurrentTurnState = TurnState.Neutral;
-        }
-        else
-        {
+        } else {
             //If one player is KO-ed
-            if (Player1.HP == 0)
-            {
+            if (Player1.HP == 0) {
                 //if player 1 ko player 2 wins
-                WinningPlayers.Add(Players.Player2);
+                WinningPlayers.Add (Players.Player2);
             }
 
-            if (Player2.HP == 0)
-            {
+            if (Player2.HP == 0) {
                 //if player 2 ko player 1 wins
-                WinningPlayers.Add(Players.Player1);
+                WinningPlayers.Add (Players.Player1);
             }
 
             //move on to next round
             currentRound++;
 
             //if next round exceeds total number of rounds 
-            if (currentRound > noOfRounds)
-            {
-                if (WinningPlayers.Count == 0) Debug.LogError("Something has gone horribly wrong.");
+            if (currentRound > noOfRounds) {
+                if (WinningPlayers.Count == 0) Debug.LogError ("Something has gone horribly wrong.");
 
-                Players winningPlayer = GetWinner();
-                Debug.Log("Congrats " + winningPlayer + "!");
-                Debug.Log("End game " + (currentRound - 1));
+                Players winningPlayer = GetWinner ();
+                Debug.Log ("Congrats " + winningPlayer + "!");
+                Debug.Log ("End game " + (currentRound - 1));
                 IsGameRunning = false;
                 isTimerRunning = false;
-            }
-            else
-            {
+            } else {
                 CurrentTurnState = TurnState.Neutral;
                 isTimerRunning = false;
 
-                AttackingPlayerMoves.Clear();
-                DefendingPlayerMoves.Clear();
+                AttackingPlayerMoves.Clear ();
+                DefendingPlayerMoves.Clear ();
 
-                ResetHealth();
+                ResetHealth ();
                 //SwitchCurrentPlayer();
             }
         }
     }
 
-    IEnumerator Penalty()
-    {
-        Debug.Log("PENALTY");
+    IEnumerator Penalty () {
+        Debug.Log ("PENALTY");
         isUnderPenalty = true;
-        yield return new WaitForSeconds(penaltyTime);
+        yield return new WaitForSeconds (penaltyTime);
         isUnderPenalty = false;
     }
 }

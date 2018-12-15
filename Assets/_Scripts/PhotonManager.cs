@@ -7,11 +7,9 @@ using UnityEngine;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public class PhotonManager : MonoBehaviourPunCallbacks {
-
-    public const int PLAYER_MAX_LIVES = 3;
-    public const string PLAYER_LIVES = "PlayerLives";
-    public const string PLAYER_READY = "IsPlayerReady";
-    public const string PLAYER_LOADED_LEVEL = "PlayerLoadedLevel";
+    public static string PLAYER_LIVES = "PlayerLives";
+    public static string PLAYER_READY = "IsPlayerReady";
+    public static string PLAYER_LOADED_LEVEL = "PlayerLoadedLevel";
 
     public bool AutoConnect = true;
 
@@ -32,7 +30,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
     }
     #region PunCallbacks
     public override void OnConnectedToMaster () {
-        Hashtable newProps = new Hashtable { { PLAYER_LIVES, PLAYER_MAX_LIVES }, { PLAYER_READY, false }, { PLAYER_LOADED_LEVEL, false } };
+        Hashtable newProps = new Hashtable { { PLAYER_READY, false }, { PLAYER_LOADED_LEVEL, false } };
         PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
         PhotonNetwork.JoinRandomRoom ();
     }
@@ -59,14 +57,20 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
         if (target.ActorNumber != -1) // Player not in room
         {
             int noOfReady = 0;
+            int noOfLoaded = 0;
             foreach (Photon.Realtime.Player player in PhotonNetwork.PlayerList) {
                 object isPlayerReady;
-                if (changedProps.TryGetValue (PLAYER_READY, out isPlayerReady)) {
+                if (player.CustomProperties.TryGetValue (PLAYER_READY, out isPlayerReady)) {
                     noOfReady++;
                 }
+                object isPlayerLoaded;
+                if (player.CustomProperties.TryGetValue (PLAYER_LOADED_LEVEL, out isPlayerLoaded)) {
+                    noOfLoaded++;
+                }
             }
-            if (PhotonNetwork.IsMasterClient && noOfReady == 2) {
-                StartGame ();
+            Debug.Log ("R " + noOfReady + " L " + noOfLoaded);
+            if (PhotonNetwork.IsMasterClient && noOfReady == 2 && noOfLoaded == 2) {
+                StartCoroutine (DefferedStart ());
             }
         }
     }
@@ -76,9 +80,14 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
         Hashtable newProps = new Hashtable { { PLAYER_READY, true } };
         PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
     }
-    
+
     public void StartGame () {
         GameManager.Instance.StartGame ();
         Debug.Log ("Start Game");
+    }
+
+    private IEnumerator DefferedStart () {
+        yield return new WaitForSeconds (0.5f);
+        StartGame ();
     }
 }

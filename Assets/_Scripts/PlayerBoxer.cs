@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using Photon.Pun;
 using Photon.Pun.UtilityScripts;
 using UnityEngine;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallback {
-    public int HP { get; set; }
+	public int HP { get; set; }
+
 	[SerializeField] private Renderer mesh;
 	private int playerNumber;
 
@@ -23,8 +25,13 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 				break;
 		}
 		mesh.material.SetColor ("_Color", GetColor (playerNumber));
+		if (info.Sender.ActorNumber == PhotonNetwork.LocalPlayer.ActorNumber) {
+			Debug.Log (info.Sender.ActorNumber.ToString () + PhotonNetwork.LocalPlayer.ActorNumber.ToString ());
+			Hashtable newProps = new Hashtable { { PhotonManager.PLAYER_LOADED_LEVEL, true } };
+			PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
+		}
 	}
-	
+
 	public void PlayMoveOnNetwork (MoveSet move) {
 		photonView.RPC ("NetworkMove", RpcTarget.AllViaServer, (byte) move);
 	}
@@ -32,9 +39,9 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 	[PunRPC]
 	private void NetworkMove (byte moveByte) {
 		MoveSet newMove = (MoveSet) moveByte;
-		Debug.Log(string.Format("Player {0} did {1}.", playerNumber, newMove));
-        //Play Anim
-        GetComponent<SelectAnim>().PlayAnim(newMove);
+		Debug.Log (string.Format ("Player {0} did {1}.", playerNumber, newMove));
+		//Play Anim
+		GetComponent<SelectAnim> ().PlayAnim (newMove);
 	}
 	private Color GetColor (int colorChoice) {
 		switch (colorChoice) {
