@@ -7,6 +7,7 @@ public class SelectAnim : MonoBehaviourPun {
 
 	// Use this for initialization
 	[SerializeField] Animator anim;
+    public Animator Anim { get { return anim; } }
 
 	// mini-fighter effects
 	[SerializeField] private ParticleSystem hitLanded;

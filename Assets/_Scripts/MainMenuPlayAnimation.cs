@@ -3,28 +3,37 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent((typeof(SelectAnim)))]
-public class MainMenuPlayAnimation : MonoBehaviour {
+public class MainMenuPlayAnimation : MonoBehaviour
+{
     private SelectAnim animPlayer;
+    private bool punch = true;
 
-	// Use this for initialization
-	void Start () {
-        animPlayer = GetComponent<SelectAnim>();	
-	}
-	
-	// Update is called once per frame
-	void Update () {
-        PlayRandomAnimation();
-	}
-
-    void PlayRandomAnimation()
+    // Use this for initialization
+    void Start()
     {
-        if (Random.Range(0, 2) % 2 == 0)
+        animPlayer = GetComponent<SelectAnim>();
+        StartCoroutine(PlayRandomAnimation());
+    }
+
+
+    IEnumerator PlayRandomAnimation()
+    {
+        while (punch)
         {
-            animPlayer.PlayAnim(MoveSet.LeftPunch);
-        }
-        else
-        {
-            animPlayer.PlayAnim(MoveSet.RightPunch);
+            if (Random.Range(0, 2) == 0)
+            {
+                animPlayer.PlayAnim(MoveSet.LeftPunch);
+                animPlayer.Anim.speed = 1.0f;
+                yield return new WaitForSeconds(2f);
+                animPlayer.Anim.speed = 0.8f;
+            }
+            else
+            {
+                animPlayer.PlayAnim(MoveSet.RightPunch);
+                animPlayer.Anim.speed = 0.7f;
+                yield return new WaitForSeconds(2f);
+                animPlayer.Anim.speed = 0.8f;
+            }
         }
     }
 }
