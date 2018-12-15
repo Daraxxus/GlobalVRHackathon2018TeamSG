@@ -5,10 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: a2f312871042b2c49ac8ec149a52cec3
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/KianTestScene.unity
     guid: a7596bca952965b4bb0b8029bb6048a1
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 686e882c25a32d443b551a52d6a21850
   m_configObjects: {}
