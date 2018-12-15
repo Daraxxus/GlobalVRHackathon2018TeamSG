@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VRTK;
+using TMPro;
 
 public class EnterLobbyButton : VRTK_InteractableObject {
     [SerializeField] private GameObject lightCluster;
     [SerializeField] private GameObject ring;
     [SerializeField] private float scaleTime = 20.0f;
+    [SerializeField] private TextMeshProUGUI textMeshPro;
 
     private Vector3 originalScale;
     private float scaledFactor;
@@ -19,6 +21,7 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     {
         originalScale = ring.transform.localScale;
         scaledFactor = originalScale.x + 0.2f;
+        textMeshPro.enabled = false;
     }
     public override void StartUsing(VRTK_InteractUse usingObject)
     {
@@ -62,6 +65,7 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     {
         isSelected = true;
         lightCluster.SetActive(true);
+        textMeshPro.enabled = true;
         if (isScaling)
         {
             StopAllCoroutines();
@@ -74,6 +78,7 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     {
         isSelected = false;
         lightCluster.SetActive(false);
+        textMeshPro.enabled = false;
         if (isScaling)
         {
             StopAllCoroutines();
