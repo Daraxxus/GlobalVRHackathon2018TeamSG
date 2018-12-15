@@ -38,4 +38,7 @@ MonoBehaviour:
   - NetworkPlayerMove
   - PlayDamaged
   - StopDamaged
+  - Hit
+  - LoseAnim
+  - VictoryAnim
   DisableAutoOpenWizard: 1

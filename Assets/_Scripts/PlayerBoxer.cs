@@ -10,6 +10,7 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 	private int playerNumber;
 	public MoveTracker MyMoveTracker { get; private set; }
 	public SelectAnim MyAnim { get; private set; }
+	public PlayerFighter MyFighter { get; set; }
 	public SelectAnim FighterAnim { get; set; }
 
 	[SerializeField] private Renderer mesh;
@@ -64,17 +65,16 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		MyAnim.PlayAnim (newMove);
 	}
 
-	
 	public void PlayEntryOnNetwork () {
 		photonView.RPC ("NetworkEntry", RpcTarget.AllViaServer);
 	}
 
 	[PunRPC]
 	private void NetworkEntry () {
-		var time = FighterAnim.Entry();
+		var time = FighterAnim.Entry ();
 		// if(PhotonNetwork.IsMasterClient) GameManager.Instance.entryTime = time;
 	}
-	private Color GetColor (int colorChoice) {
+	public static Color GetColor (int colorChoice) {
 		switch (colorChoice) {
 			case 0:
 				return Color.red;
