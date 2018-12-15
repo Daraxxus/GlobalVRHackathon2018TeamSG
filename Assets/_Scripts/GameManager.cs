@@ -402,7 +402,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         if (Player1.HP == 0 && Player2.HP == 0) {
             SetPlayerHealth ();
         }
-
+        Debug.Log("Current round maxHP is " + maxHP);
         OnPlayerHealthChangeEvent((float) Player1.HP / maxHP, Players.Player1);
         OnPlayerHealthChangeEvent((float) Player2.HP / maxHP, Players.Player2);
 
