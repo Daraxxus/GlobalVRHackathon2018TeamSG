@@ -82,7 +82,8 @@ public class AudioManager : Singleton<AudioManager> {
 
 	public void PlayHit () {
 		foreach (AudioSource hit in hitSoundList) {
-			hit.Play ();
+            hit.Stop ();
+            hit.Play ();
 		}
 	}
 
