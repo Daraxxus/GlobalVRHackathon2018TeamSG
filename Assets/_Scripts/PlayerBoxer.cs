@@ -24,6 +24,17 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		}
 		mesh.material.SetColor ("_Color", GetColor (playerNumber));
 	}
+	
+	public void PlayMoveOnNetwork (MoveSet move) {
+		photonView.RPC ("NetworkMove", RpcTarget.AllViaServer, (byte) move);
+	}
+
+	[PunRPC]
+	private void NetworkMove (byte moveByte) {
+		MoveSet newMove = (MoveSet) moveByte;
+		Debug.Log(string.Format("Player {0} did {1}.", playerNumber, newMove));
+		//Play Anim
+	}
 	private Color GetColor (int colorChoice) {
 		switch (colorChoice) {
 			case 0:

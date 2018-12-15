@@ -47,7 +47,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
 
     public override void OnJoinedRoom () {
         PhotonNetwork.LocalPlayer.NickName = PhotonNetwork.IsMasterClient? "1": "2";
-        Hashtable newProps = new Hashtable { { PLAYER_READY, true } };
+        Hashtable newProps = new Hashtable { { PLAYER_LOADED_LEVEL, true } };
         PhotonNetwork.LocalPlayer.SetCustomProperties (newProps);
     }
     public override void OnDisconnected (DisconnectCause cause) { }
@@ -57,14 +57,14 @@ public class PhotonManager : MonoBehaviourPunCallbacks {
     public override void OnPlayerPropertiesUpdate (Photon.Realtime.Player target, Hashtable changedProps) {
         if (target.ActorNumber != -1) // Player not in room
         {
-            int noOfReady = 0;
+            int noOfLoaded = 0;
             foreach (Photon.Realtime.Player player in PhotonNetwork.PlayerList) {
-                object isPlayerReady;
-                if (changedProps.TryGetValue (PLAYER_READY, out isPlayerReady)) {
-                    noOfReady++;
+                object isPlayerLoaded;
+                if (changedProps.TryGetValue (PLAYER_LOADED_LEVEL, out isPlayerLoaded)) {
+                    noOfLoaded++;
                 }
             }
-            if (PhotonNetwork.IsMasterClient && noOfReady == 2) {
+            if (PhotonNetwork.IsMasterClient && noOfLoaded == 2) {
                 StartGame ();
             }
         }
