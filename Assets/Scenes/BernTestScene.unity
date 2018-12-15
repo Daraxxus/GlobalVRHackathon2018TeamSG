@@ -302,12 +302,12 @@ Prefab:
       propertyPath: m_isInputParsingRequired
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 114355621770645612, guid: 507beb95c9942ea4a94418ffd4e9ac77,
+    - target: {fileID: 114712623151022122, guid: 507beb95c9942ea4a94418ffd4e9ac77,
         type: 2}
       propertyPath: m_havePropertiesChanged
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 114355621770645612, guid: 507beb95c9942ea4a94418ffd4e9ac77,
+    - target: {fileID: 114712623151022122, guid: 507beb95c9942ea4a94418ffd4e9ac77,
         type: 2}
       propertyPath: m_isInputParsingRequired
       value: 1
@@ -322,12 +322,12 @@ Prefab:
       propertyPath: m_isInputParsingRequired
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 114712623151022122, guid: 507beb95c9942ea4a94418ffd4e9ac77,
+    - target: {fileID: 114355621770645612, guid: 507beb95c9942ea4a94418ffd4e9ac77,
         type: 2}
       propertyPath: m_havePropertiesChanged
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 114712623151022122, guid: 507beb95c9942ea4a94418ffd4e9ac77,
+    - target: {fileID: 114355621770645612, guid: 507beb95c9942ea4a94418ffd4e9ac77,
         type: 2}
       propertyPath: m_isInputParsingRequired
       value: 1
@@ -432,6 +432,26 @@ Prefab:
       propertyPath: m_Pivot.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 114920538663702630, guid: e298a7767508a854ea42a3849960a9ac,
+        type: 2}
+      propertyPath: m_havePropertiesChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114920538663702630, guid: e298a7767508a854ea42a3849960a9ac,
+        type: 2}
+      propertyPath: m_isInputParsingRequired
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114785859251404170, guid: e298a7767508a854ea42a3849960a9ac,
+        type: 2}
+      propertyPath: m_havePropertiesChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114785859251404170, guid: e298a7767508a854ea42a3849960a9ac,
+        type: 2}
+      propertyPath: m_isInputParsingRequired
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 114804575711621716, guid: e298a7767508a854ea42a3849960a9ac,
         type: 2}
       propertyPath: m_havePropertiesChanged
@@ -448,26 +468,6 @@ Prefab:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 114012692712786546, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_isInputParsingRequired
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 114785859251404170, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_havePropertiesChanged
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 114785859251404170, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_isInputParsingRequired
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 114920538663702630, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_havePropertiesChanged
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 114920538663702630, guid: e298a7767508a854ea42a3849960a9ac,
         type: 2}
       propertyPath: m_isInputParsingRequired
       value: 1

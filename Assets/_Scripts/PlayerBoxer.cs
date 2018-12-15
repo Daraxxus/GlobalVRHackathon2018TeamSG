@@ -63,6 +63,8 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 		Debug.Log (string.Format ("Player {0} did {1}.", playerNumber, newMove));
 		//Play Anim
 		MyAnim.PlayAnim (newMove);
+        if (photonView.IsMine)
+            UIController.instance.PopText(newMove.ToString());
 	}
 
 	public void PlayEntryOnNetwork () {

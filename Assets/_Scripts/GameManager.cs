@@ -14,8 +14,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
     public PlayerBoxer Player1 { get; set; }
     public PlayerBoxer Player2 { get; set; }
 
-    //[SerializeField] private PlayerBoxer Player1;
-    //[SerializeField] private PlayerBoxer Player2;
+    private int maxHP = 0;
 
     public enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
@@ -78,7 +77,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
     public MoveSets moveSetsList = new MoveSets ();
 
     //------------------------------Health Change Delegates--------------------------------//
-    public delegate void OnPlayerHealthChange (int num, Players playerToChange);
+    public delegate void OnPlayerHealthChange (float num, Players playerToChange);
     public event OnPlayerHealthChange OnPlayerHealthChangeEvent;
 
     // Use this for initialization
@@ -253,6 +252,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
     void SetPlayerHealth () {
         Player1.HP = AttackingPlayerMoves.Count;
         Player2.HP = DefendingPlayerMoves.Count;
+        maxHP = Player1.HP;
     }
 
     void ResetHealth () {
@@ -271,7 +271,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                         Player1.MyFighter.RPCPlayDamaged ();
                         Player1.FighterAnim.RPCPlayHit ();
                         if (OnPlayerHealthChangeEvent != null)
-                            OnPlayerHealthChangeEvent (Player1.HP, Players.Player1);
+                            OnPlayerHealthChangeEvent ((float) Player1.HP / maxHP, Players.Player1);
                         break;
 
                     case Players.Player2:
@@ -279,7 +279,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                         Player2.MyFighter.RPCPlayDamaged ();
                         Player2.FighterAnim.RPCPlayHit ();
                         if (OnPlayerHealthChangeEvent != null)
-                            OnPlayerHealthChangeEvent (Player2.HP, Players.Player2);
+                            OnPlayerHealthChangeEvent ((float)Player2.HP / maxHP, Players.Player2);
                         break;
 
                 }
@@ -402,6 +402,10 @@ public class GameManager : MonoBehaviourPunCallbacks {
         if (Player1.HP == 0 && Player2.HP == 0) {
             SetPlayerHealth ();
         }
+
+        OnPlayerHealthChangeEvent((float) Player1.HP / maxHP, Players.Player1);
+        OnPlayerHealthChangeEvent((float) Player2.HP / maxHP, Players.Player2);
+
         AudioManager.Instance.RPCPlayBell ();
         Debug.Log ("Dingalinga action start");
         Player1.PlayEntryOnNetwork ();
