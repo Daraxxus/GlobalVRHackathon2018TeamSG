@@ -144,6 +144,7 @@ MonoBehaviour:
   audienceList: []
   beep: {fileID: 1205696850}
   hitSoundList: []
+  movement: {fileID: 0}
 --- !u!4 &2441908
 Transform:
   m_ObjectHideFlags: 0
@@ -1862,7 +1863,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   p1Score: 0
   p2Score: 0
-  noOfRounds: 5
+  noOfRounds: 3
   CountdownTimer: 0
   entryTime: 3
   timeTillMatchStart: 3
