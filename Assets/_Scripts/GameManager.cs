@@ -11,8 +11,11 @@ public class GameManager : MonoBehaviour
     public bool IsGameRunning { get; private set; } = false;
 
     //------------------------------Players--------------------------------//
-    public PlayerBoxer Player1 { get; set; }
-    public PlayerBoxer Player2 { get; set; } 
+    //public PlayerBoxer Player1 { get; set; }
+    //public PlayerBoxer Player2 { get; set; }
+
+    [SerializeField] private PlayerBoxer Player1;
+    [SerializeField] private PlayerBoxer Player2;
 
     private enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
@@ -78,7 +81,7 @@ public class GameManager : MonoBehaviour
         else
             Debug.LogError("You have two instance of " + this.name + " in this scene.");
 
-        IsGameRunning = true;
+        StartGame();
 
         Metronome.Instance.OnBeatDownEvent += RecordCurrentPlayerMove;
     }
@@ -97,6 +100,7 @@ public class GameManager : MonoBehaviour
         CurrentTurnState = TurnState.Neutral;
         currentRound = 1;
         WinningPlayers.Clear();
+        ResetHealth();
     }
 
     void GameLoop()
@@ -202,38 +206,62 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void SetPlayerHealth()
+    {
+        Player1.HP = AttackingPlayerMoves.Count;
+        Player2.HP = DefendingPlayerMoves.Count;
+    }
+
+    void ResetHealth()
+    {
+        Player1.HP = 0;
+        Player2.HP = 0;
+    }
+
     void CheckMove(BaseMove attackingMove, BaseMove defendingMove)
     {
         //check if attacking player's move is countered by the defending player
         if (attackingMove.CounterMove != MoveSet.Neutral)
         {
-            
-        }
-        else
-        {
-            
+            //if it is not countered, deal damage to defending player
+            if (defendingMove.Move != attackingMove.CounterMove)
+            {
+                switch (DefendingPlayer)
+                {
+                    case Players.Player1:
+                        Player1.HP -= 1;
+                        break;
+
+                    case Players.Player2:
+                        Player2.HP -= 1;
+                        break;
+
+                }
+            }
         }
     }
 
-    //Players CheckResults ()
-    //{
-        
-    //}
+    Players GetWinner()
+    {
+        Players Player1WinCount = 0;
+        foreach (Players player in WinningPlayers)
+        {
+            if (player == Players.Player1)
+            {
+                Player1WinCount += 1;
+            }
+        }
 
-    //Players GetWinner()
-    //{
-    //    Players Player1WinCount = 0;
-    //    if (WinningPlayers.Count != 0)
-    //    {
-    //        foreach (Players player in WinningPlayers)
-    //        {
-    //            if (player == Players.Player1)
-    //            {
+        if (Player1WinCount > WinningPlayers.Count - Player1WinCount)
+        {
+            return Players.Player1;
+        }
+        else
+        {
+            return Players.Player2;
 
-    //            }
-    //        }
-    //    }
-    //}
+        }
+    }
 
     //------------------------------Timer Stuff--------------------------------//
     IEnumerator RecordWithinTimeFrame()
@@ -346,40 +374,71 @@ public class GameManager : MonoBehaviour
     IEnumerator ActionState()
     {
         isTimerRunning = true;
+        if (Player1.HP == 0 || Player2.HP == 0) SetPlayerHealth();
         Debug.Log("Dingalinga action start");
 
         if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError("One or more actions have either been not recorded or over recorded");
         for (int i = 0; i < AttackingPlayerMoves.Count; i++)
         {
-            Debug.Log(AttackingPlayerMoves[i] + " goes against " + DefendingPlayerMoves[i]);
+            Debug.Log(AttackingPlayerMoves[i].Move + " goes against " + DefendingPlayerMoves[i].Move);
             CheckMove(AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
             yield return new WaitForSeconds(1);
         }
 
         Debug.Log("All actions have been done.");
 
-        //Players Winner = CheckResults();
-        //WinningPlayers.Add(Winner);
-
-        //Debug.Log("Winner of this round is " + Winner);
-
-        currentRound++;
-        if (currentRound > noOfRounds)
+        if (Player1.HP != 0 || Player2.HP != 0)
         {
-            //Debug.Log();
-            Debug.Log("End game " + (currentRound - 1));
-            IsGameRunning = false;
+            //if no player is KO-ed yet
+            //switch player
+            //set turn to attack again
+
+            //SwitchCurrentPlayer();
             isTimerRunning = false;
+            AttackingPlayerMoves.Clear();
+            DefendingPlayerMoves.Clear();
+            CurrentTurnState = TurnState.Neutral;
         }
         else
         {
-            CurrentTurnState = TurnState.Neutral;
-            isTimerRunning = false;
+            //If one player is KO-ed
+            if (Player1.HP == 0)
+            {
+                //if player 1 ko player 2 wins
+                WinningPlayers.Add(Players.Player2);
+            }
 
-            AttackingPlayerMoves.Clear();
-            DefendingPlayerMoves.Clear();
+            if (Player2.HP == 0)
+            {
+                //if player 2 ko player 1 wins
+                WinningPlayers.Add(Players.Player1);
+            }
 
-            //SwitchCurrentPlayer();
+            //move on to next round
+            currentRound++;
+
+            //if next round exceeds total number of rounds 
+            if (currentRound > noOfRounds)
+            {
+                if (WinningPlayers.Count == 0) Debug.LogError("Something has gone horribly wrong.");
+
+                Players winningPlayer = GetWinner();
+                Debug.Log("Congrats " + winningPlayer + "!");
+                Debug.Log("End game " + (currentRound - 1));
+                IsGameRunning = false;
+                isTimerRunning = false;
+            }
+            else
+            {
+                CurrentTurnState = TurnState.Neutral;
+                isTimerRunning = false;
+
+                AttackingPlayerMoves.Clear();
+                DefendingPlayerMoves.Clear();
+
+                ResetHealth();
+                //SwitchCurrentPlayer();
+            }
         }
     }
 
