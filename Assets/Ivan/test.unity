@@ -113,6 +113,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!82 &291479021 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 82158234128918226, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff,
+    type: 2}
+  m_PrefabInternal: {fileID: 855150783}
 --- !u!1 &348135267
 GameObject:
   m_ObjectHideFlags: 0
@@ -177,49 +182,49 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1001 &526393123
+--- !u!1001 &855150783
 Prefab:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalPosition.x
-      value: -1.168
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.546846
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalPosition.z
-      value: -6.39
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4473831523800114, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+    - target: {fileID: 4826405735018388, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
       propertyPath: m_RootOrder
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d4a638b21d08e804c9eb5858e8aa04e2, type: 2}
+  m_SourcePrefab: {fileID: 100100000, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff, type: 2}
   m_IsPrefabAsset: 0
 --- !u!1 &1356886522
 GameObject:
@@ -343,7 +348,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1362128609
 GameObject:
@@ -373,7 +378,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1362128611
 MonoBehaviour:
@@ -387,6 +392,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bell: {fileID: 1356886523}
+  audienceList:
+  - {fileID: 1509675128}
+  - {fileID: 291479021}
+  - {fileID: 1655527094}
 --- !u!114 &1362128612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,6 +408,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stage: 0
+--- !u!82 &1509675128 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 82356243161441296, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff,
+    type: 2}
+  m_PrefabInternal: {fileID: 855150783}
+--- !u!82 &1655527094 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 82258909251144488, guid: f0ee06bbc8c134b4abbf173c4bc9c2ff,
+    type: 2}
+  m_PrefabInternal: {fileID: 855150783}
 --- !u!1 &1742085212
 GameObject:
   m_ObjectHideFlags: 0
