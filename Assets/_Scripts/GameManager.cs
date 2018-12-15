@@ -314,14 +314,16 @@ public class GameManager : MonoBehaviourPunCallbacks
                 {
                     case Players.Player1:
                         Player1.HP -= 1;
-                        Player1.FighterAnim.GetComponent<PlayerFighter>().PlayDamaged();
+                        Player1.MyFighter.RPCPlayDamaged();
+                        Player1.FighterAnim.RPCPlayHit();
                         if (OnPlayerHealthChangeEvent != null)
                             OnPlayerHealthChangeEvent(Player1.HP, Players.Player1);
                         break;
 
                     case Players.Player2:
                         Player2.HP -= 1;
-                        Player2.FighterAnim.GetComponent<PlayerFighter>().PlayDamaged();
+                        Player2.MyFighter.RPCPlayDamaged();
+                        Player2.FighterAnim.RPCPlayHit();
                         if (OnPlayerHealthChangeEvent != null)
                             OnPlayerHealthChangeEvent(Player2.HP, Players.Player2);
                         break;
@@ -520,8 +522,8 @@ public class GameManager : MonoBehaviourPunCallbacks
             AttackingPlayerMoves.Clear();
             DefendingPlayerMoves.Clear();
 
-            Player1.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos();
-            Player2.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos();
+            Player1.MyFighter.RPCResetPos();
+            Player2.MyFighter.RPCResetPos();
 
             yield return new WaitForSeconds(1.5f);
             isTimerRunning = false;
@@ -534,7 +536,7 @@ public class GameManager : MonoBehaviourPunCallbacks
             {
                 //if player 1 ko player 2 wins
                 WinningPlayers.Add(Players.Player2);
-                Player1.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos(true);
+                Player1.MyFighter.RPCResetPos(true);
                 p2Score++;
 
                 if (ScoreBoard.instance != null)
@@ -547,7 +549,7 @@ public class GameManager : MonoBehaviourPunCallbacks
             {
                 //if player 2 ko player 1 wins
                 WinningPlayers.Add(Players.Player1);
-                Player2.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos(true);
+                Player2.MyFighter.RPCResetPos(true);
                 p1Score++;
 
                 if (ScoreBoard.instance != null)
@@ -568,6 +570,19 @@ public class GameManager : MonoBehaviourPunCallbacks
                 }
 
                 Players winningPlayer = GetWinner();
+                 switch (winningPlayer)
+            {
+                case Players.Player1:
+                    Player1.FighterAnim.RPCPlayWin();
+                    Player1.MyAnim.RPCPlayWin();
+                    Player2.MyAnim.RPCPlayLose();
+                    break;
+                case Players.Player2:
+                    Player2.FighterAnim.RPCPlayWin();
+                    Player2.MyAnim.RPCPlayWin();
+                    Player1.MyAnim.RPCPlayLose();
+                    break;
+            }
                 Debug.Log("Congrats " + winningPlayer + "!");
                 Debug.Log("End game " + (currentRound - 1));
                 IsGameRunning = false;
@@ -580,10 +595,10 @@ public class GameManager : MonoBehaviourPunCallbacks
                 AttackingPlayerMoves.Clear();
                 DefendingPlayerMoves.Clear();
                 Debug.Log("reset me pls");
-                Player1.FighterAnim.GetComponent<PlayerFighter>().StopDamaged();
-                Player2.FighterAnim.GetComponent<PlayerFighter>().StopDamaged();
-                Player1.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos();
-                Player2.FighterAnim.GetComponent<PlayerFighter>().RPCResetPos();
+                Player1.MyFighter.RPCStopDamaged();
+                Player2.MyFighter.RPCStopDamaged();
+                Player1.MyFighter.RPCResetPos();
+                Player2.MyFighter.RPCResetPos();
                 ResetHealth();
                 
                 switch (currentRound)

@@ -3644,6 +3644,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
+  hitLanded: {fileID: 0}
+  punchLeft: {fileID: 0}
+  punchRight: {fileID: 0}
 --- !u!114 &114986293841630268
 MonoBehaviour:
   m_ObjectHideFlags: 1
