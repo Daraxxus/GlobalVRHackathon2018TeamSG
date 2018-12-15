@@ -35,6 +35,7 @@ public class SelectAnim : MonoBehaviourPun {
 				Rdodge ();
 				break;
 			case MoveSet.Neutral:
+                Neutral();
 				break;
 		}
 	}
@@ -84,7 +85,16 @@ public class SelectAnim : MonoBehaviourPun {
 			anim.SetTrigger ("Rdodge");
 	}
 
-	[PunRPC]
+    public void Neutral()
+    {
+        //play animation
+        if (anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+        {
+            anim.SetTrigger("neutral");
+        }
+    }
+
+    [PunRPC]
 	public void Hit () {
 		//play animation
 		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {

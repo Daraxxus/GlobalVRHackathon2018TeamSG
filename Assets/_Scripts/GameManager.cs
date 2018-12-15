@@ -446,6 +446,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                     attackerLength = 0.7f;
                     break;
                 case MoveSet.Neutral:
+                    attackerLength = 2.1f;
                     break;
             }
             float defenderLength = 1f;
@@ -463,7 +464,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                     defenderLength = 0.7f;
                     break;
                 case MoveSet.Neutral:
-
+                    defenderLength = 2.1f;
                     break;
             }
             yield return new WaitForSeconds ((attackerLength > defenderLength? attackerLength : defenderLength) + 0.3f);
