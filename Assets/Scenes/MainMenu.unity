@@ -409,11 +409,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.x
-      value: 10.02
+      value: 10.52
       objectReference: {fileID: 0}
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.53
+      value: 0.67
       objectReference: {fileID: 0}
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.z
@@ -1042,11 +1042,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.x
-      value: 14.93
+      value: 15.43
       objectReference: {fileID: 0}
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.53
+      value: 0.67
       objectReference: {fileID: 0}
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.z
@@ -1075,6 +1075,18 @@ Prefab:
     - target: {fileID: 1683191050059358, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_Name
       value: PunchingBagShort (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
+      propertyPath: m_LocalScale.z
+      value: 1.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b580d012346191e469b00fde9d157598, type: 2}
@@ -2696,11 +2708,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.x
-      value: 8.79
+      value: 9.29
       objectReference: {fileID: 0}
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.52
+      value: 0.66
       objectReference: {fileID: 0}
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.z
@@ -3284,11 +3296,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.x
-      value: 12.44
+      value: 12.94
       objectReference: {fileID: 0}
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.53
+      value: 0.67
       objectReference: {fileID: 0}
     - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_LocalPosition.z
@@ -3317,6 +3329,18 @@ Prefab:
     - target: {fileID: 1683191050059358, guid: b580d012346191e469b00fde9d157598, type: 2}
       propertyPath: m_Name
       value: PunchingBagShort (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496048717018130, guid: b580d012346191e469b00fde9d157598, type: 2}
+      propertyPath: m_LocalScale.z
+      value: 1.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b580d012346191e469b00fde9d157598, type: 2}
@@ -4254,11 +4278,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.x
-      value: 11.209999
+      value: 11.709999
       objectReference: {fileID: 0}
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.52
+      value: 0.66
       objectReference: {fileID: 0}
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.z
@@ -4287,6 +4311,18 @@ Prefab:
     - target: {fileID: 1788654030895114, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_Name
       value: PunchingBagLong (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
+      propertyPath: m_LocalScale.z
+      value: 1.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eea8d946486fdc04983c14c40c131813, type: 2}
@@ -5354,11 +5390,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.x
-      value: 13.7
+      value: 14.2
       objectReference: {fileID: 0}
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.y
-      value: 0.52
+      value: 0.66
       objectReference: {fileID: 0}
     - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_LocalPosition.z
@@ -5387,6 +5423,18 @@ Prefab:
     - target: {fileID: 1788654030895114, guid: eea8d946486fdc04983c14c40c131813, type: 2}
       propertyPath: m_Name
       value: PunchingBagLong (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772479195386730, guid: eea8d946486fdc04983c14c40c131813, type: 2}
+      propertyPath: m_LocalScale.z
+      value: 1.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eea8d946486fdc04983c14c40c131813, type: 2}
