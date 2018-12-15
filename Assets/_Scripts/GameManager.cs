@@ -11,11 +11,11 @@ public class GameManager : MonoBehaviour
     public bool IsGameRunning { get; private set; } = false;
 
     //------------------------------Players--------------------------------//
-    //public PlayerBoxer Player1 { get; set; }
-    //public PlayerBoxer Player2 { get; set; }
+    public PlayerBoxer Player1 { get; set; }
+    public PlayerBoxer Player2 { get; set; }
 
-    [SerializeField] private PlayerBoxer Player1;
-    [SerializeField] private PlayerBoxer Player2;
+    //[SerializeField] private PlayerBoxer Player1;
+    //[SerializeField] private PlayerBoxer Player2;
 
     private enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
