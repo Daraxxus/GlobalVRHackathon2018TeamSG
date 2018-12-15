@@ -4,7 +4,8 @@ using Photon.Pun;
 using UnityEngine;
 public class AudioManager : Singleton<AudioManager> {
 
-    [SerializeField] AudioSource metronome;
+	[SerializeField] AudioSource metronome;
+	[SerializeField] AudioSource bell;
 	[SerializeField] List<AudioSource> audienceList;
 	[SerializeField] AudioSource beep;
 	[SerializeField] List<AudioSource> hitSoundList;
@@ -22,7 +23,6 @@ public class AudioManager : Singleton<AudioManager> {
 	void Update () {
 		//PlayAudience();
 	}
-    
 
 	public void RPCPlayAudience () {
 		photonView.RPC ("PlayAudience", RpcTarget.AllViaServer);
@@ -32,6 +32,9 @@ public class AudioManager : Singleton<AudioManager> {
 	}
 	public void RPCPlayBeep () {
 		photonView.RPC ("PlayBeep", RpcTarget.AllViaServer);
+	}
+	public void RPCPlayBell () {
+		photonView.RPC ("PlayBell", RpcTarget.AllViaServer);
 	}
 	// public void RPCPlayHit () {
 	// 	photonView.RPC ("PlayHit", RpcTarget.AllViaServer);
@@ -65,6 +68,11 @@ public class AudioManager : Singleton<AudioManager> {
 	public void PlayBeep () {
 		if (!beep.isPlaying)
 			beep.Play ();
+	}
+	[PunRPC]
+	public void PlayBell () {
+		if (!bell.isPlaying)
+			bell.Play ();
 	}
 
 	public void PlayHit () {
