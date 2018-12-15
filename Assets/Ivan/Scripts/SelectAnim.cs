@@ -101,7 +101,7 @@ public class SelectAnim : MonoBehaviourPun {
 		//play animation
 		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {
 			anim.SetTrigger ("win");
-			AudioManager.Instance.PlayWin ();
+			if(photonView.IsMine) AudioManager.Instance.PlayWin ();
 		}
 	}
 
@@ -110,7 +110,7 @@ public class SelectAnim : MonoBehaviourPun {
 		//play animation
 		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {
 			anim.SetTrigger ("lose");
-			AudioManager.Instance.PlayLose ();
+			if(photonView.IsMine) AudioManager.Instance.PlayLose ();
 		}
 	}
 
@@ -118,12 +118,13 @@ public class SelectAnim : MonoBehaviourPun {
 		photonView.RPC ("Hit", RpcTarget.AllViaServer);
 	}
 	public void RPCPlayWin () {
+		AudioManager.Instance.PlayWin ();
 		photonView.RPC ("VictoryAnim", RpcTarget.AllViaServer);
 	}
 	public void RPCPlayLose () {
 		photonView.RPC ("LoseAnim", RpcTarget.AllViaServer);
 	}
-
+	
 	public void PlayLPunch () {
 		if (punchLeft != null)
 			punchLeft.SetActive (true);
