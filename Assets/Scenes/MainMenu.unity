@@ -1326,7 +1326,7 @@ MonoBehaviour:
   pointerRenderer: {fileID: 458388313}
   activationButton: 10
   holdButtonToActivate: 0
-  activateOnEnable: 1
+  activateOnEnable: 0
   activationDelay: 0
   selectionButton: 10
   selectOnPress: 0
@@ -1541,6 +1541,7 @@ MonoBehaviour:
         m_CallState: 2
     m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0,
       Culture=neutral, PublicKeyToken=null
+  lobby: {fileID: 135943533}
 --- !u!114 &458388325
 MonoBehaviour:
   m_ObjectHideFlags: 0

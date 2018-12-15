@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using Photon.Pun;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 public class GameManager : MonoBehaviourPunCallbacks {
     //------------------------------Singleton--------------------------------//
     public static GameManager Instance { get; private set; }
@@ -500,6 +502,8 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 Debug.Log ("End game " + (currentRound - 1));
                 IsGameRunning = false;
                 isTimerRunning = false;
+                yield return new WaitForSeconds(5.0f);
+                SceneManager.LoadScene(0);
             } else {
                 AttackingPlayerMoves.Clear ();
                 DefendingPlayerMoves.Clear ();

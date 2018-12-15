@@ -1116,6 +1116,12 @@ namespace VRTK
             VRTK_SDKManager.instance.RemoveBehaviourToToggleOnLoadedSetupChange(this);
         }
 
+        public void ForceTouchPad()
+        {
+            OnTouchpadPressed(SetControllerEvent(ref touchpadPressed, true, 1f));
+            EmitAlias(ButtonAlias.TouchpadPress, true, 1f, ref touchpadPressed);
+        }
+
         protected virtual void Update()
         {
             VRTK_ControllerReference controllerReference = VRTK_ControllerReference.GetControllerReference(gameObject);

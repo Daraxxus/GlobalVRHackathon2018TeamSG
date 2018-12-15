@@ -14,11 +14,12 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     private Vector3 originalScale;
     private float scaledFactor;
 
-    private bool isSelected = false;
+    public bool isSelected { get; private set; } = false;
     private bool isScaling = false;
 
     protected override void Awake()
     {
+        base.Awake();
         originalScale = ring.transform.localScale;
         scaledFactor = originalScale.x + 0.2f;
         textMeshPro.enabled = false;
