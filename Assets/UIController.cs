@@ -1,8 +1,7 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using System;
-using System.Collections;
+﻿using System.Collections;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class UIController : MonoBehaviour
 {
@@ -13,11 +12,16 @@ public class UIController : MonoBehaviour
     [SerializeField] private Image p2hpBar;
     [SerializeField] private Image p2decreaseBar;
     [SerializeField] private Animator circleAnim;
-    [SerializeField] private Image attackIcon;
-    [SerializeField] private Image defendIcon;
+    [SerializeField] private Image attackIconP1;
+    [SerializeField] private Image defendIconP1;
+    [SerializeField] private Image attackIconP2;
+    [SerializeField] private Image defendIconP2;
     [SerializeField] private TextMeshProUGUI popupText;
-    
+    [SerializeField] private TextMeshProUGUI p1Tex;
+    [SerializeField] private TextMeshProUGUI p2Tex;
+
     private PlayerBoxer localPlayer;
+    private bool isOne = false;
 
     private void Start()
     {
@@ -28,7 +32,7 @@ public class UIController : MonoBehaviour
         }
 
         Metronome.Instance.OnBeatDownEvent += OnTick;
-        GameManager.Instance.OnPlayerHealthChangeEvent += OnHpChanged;    
+        GameManager.Instance.OnPlayerHealthChangeEvent += OnHpChanged;
     }
 
     private void Update()
@@ -36,11 +40,22 @@ public class UIController : MonoBehaviour
         if (!localPlayer && GameManager.Instance?.Player1 && GameManager.Instance.Player2)
         {
             localPlayer = GameManager.Instance.Player1.photonView.IsMine ? GameManager.Instance.Player1 : GameManager.Instance.Player2;
+            isOne = GameManager.Instance.Player1.photonView.IsMine;
+            if (isOne)
+            {
+                p1Tex.color = new Color(1, 0.5f, 0);
+            }
+            else
+            {
+                p2Tex.color = new Color(1, 0.5f, 0);
+            }
             return;
         }
 
-        if(localPlayer != null)
+        if (localPlayer != null)
+        {
             UpdateMode(localPlayer.MyMoveTracker.isAttackMode);
+        }
     }
 
     private void OnDisable()
@@ -51,14 +66,26 @@ public class UIController : MonoBehaviour
 
     public void UpdateMode(bool isAttack)
     {
-        attackIcon.enabled = isAttack;
-        defendIcon.enabled = !isAttack;
+        if (isOne)
+        {
+            attackIconP1.enabled = isAttack;
+            defendIconP1.enabled = !isAttack;
+            attackIconP2.enabled = !isAttack;
+            defendIconP2.enabled = isAttack;
+        }
+        else
+        {
+            attackIconP2.enabled = isAttack;
+            defendIconP2.enabled = !isAttack;
+            attackIconP1.enabled = !isAttack;
+            defendIconP1.enabled = isAttack;
+        }
     }
 
     public void ClearMode()
     {
-        attackIcon.enabled = false;
-        defendIcon.enabled = false;
+        attackIconP1.enabled = false;
+        defendIconP1.enabled = false;
     }
 
     [ContextMenu("TICKKKK")]
@@ -122,7 +149,7 @@ public class UIController : MonoBehaviour
 
         popupText.fontSize = increment;
 
-        while(popupText.fontSize > origin + 0.05f)
+        while (popupText.fontSize > origin + 0.05f)
         {
             popupText.fontSize = Mathf.Lerp(popupText.fontSize, origin, 0.1f);
             yield return new WaitForSeconds(0.017f);
