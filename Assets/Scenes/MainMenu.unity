@@ -26714,6 +26714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bell: {fileID: 1043894987}
+  metronome: {fileID: 0}
   audienceList:
   - {fileID: 2133218618}
   - {fileID: 63325117}
@@ -28026,6 +28027,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim: {fileID: 1123758840}
+  hitLanded: {fileID: 0}
+  punchLeft: {fileID: 0}
+  punchRight: {fileID: 0}
 --- !u!95 &1123758840
 Animator:
   serializedVersion: 3
