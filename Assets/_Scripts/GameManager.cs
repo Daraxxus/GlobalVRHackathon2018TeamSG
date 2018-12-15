@@ -73,6 +73,15 @@ public class GameManager : MonoBehaviour
     }
 
     public MoveSets moveSetsList = new MoveSets();
+
+    //------------------------------Health Change Delegates--------------------------------//
+    public delegate void OnPlayer1HealthChange();
+    public event OnPlayer1HealthChange OnPlayer1HealthChangeEvent;
+
+    public delegate void OnPlayer2HealthChange();
+    public event OnPlayer2HealthChange OnPlayer2HealthChangeEvent;
+
+
     // Use this for initialization
     void Awake()
     {
@@ -230,10 +239,12 @@ public class GameManager : MonoBehaviour
                 {
                     case Players.Player1:
                         Player1.HP -= 1;
+                        OnPlayer1HealthChangeEvent();
                         break;
 
                     case Players.Player2:
                         Player2.HP -= 1;
+                        OnPlayer2HealthChangeEvent();
                         break;
 
                 }
@@ -374,7 +385,7 @@ public class GameManager : MonoBehaviour
     IEnumerator ActionState()
     {
         isTimerRunning = true;
-        if (Player1.HP == 0 || Player2.HP == 0) SetPlayerHealth();
+        if (Player1.HP == 0 && Player2.HP == 0) SetPlayerHealth();
         Debug.Log("Dingalinga action start");
 
         if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError("One or more actions have either been not recorded or over recorded");
