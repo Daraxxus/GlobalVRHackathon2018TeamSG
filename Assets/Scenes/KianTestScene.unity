@@ -1331,7 +1331,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   beatPerMinute: 60
   timingWindow: 0.6
-  testCube: {fileID: 0}
 --- !u!4 &1543493207
 Transform:
   m_ObjectHideFlags: 0
@@ -1372,14 +1371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 549a12ec17f9cbd4c9595c510268aea3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  noOfRounds: 2
   CountdownTimer: 0
-  timeTillMatchStart: 3
-  timeForMatch: 10
-  timeBetweenTurns: 3
-  timeAfterMatch: 5
-  penaltyTime: 0.1
-  timingWindow: 0.6
   moveSetsList:
     rightPunch: {fileID: 11400000, guid: b54795aaf1ebdd347b382a7534151a6f, type: 2}
     leftPunch: {fileID: 11400000, guid: 847509aac114e9a4fa664b34d2bd154c, type: 2}

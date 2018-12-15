@@ -80,11 +80,11 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
     {
         if (stream.IsWriting)
         {
-            stream.SendNext(MoveToByte(MyMoveTracker.currentDetectedMove.Move));
+            stream.SendNext(MoveToByte(MyMoveTracker.currentDetectedMove != null ? MyMoveTracker.currentDetectedMove.Move : MoveSet.Neutral));
         }
         else
         {
-            MyMoveTracker.currentDetectedMove = MyMoveTracker.MoveSetToBaseMove((MoveSet)stream.ReceiveNext());
+            MyMoveTracker.currentDetectedMove = MyMoveTracker.MoveSetToBaseMove((MoveSet)((byte)stream.ReceiveNext()));
         }
     }
 }
