@@ -41,4 +41,8 @@ MonoBehaviour:
   - Hit
   - LoseAnim
   - VictoryAnim
+  - PlayAudience
+  - PlayBeep
+  - PlayBell
+  - PlayMetronome
   DisableAutoOpenWizard: 1

@@ -68,7 +68,12 @@ public class AudioManager : Singleton<AudioManager> {
 	public void PlayBeep () {
 		if (!beep.isPlaying)
 			beep.Play ();
+		else {
+			beep.Stop ();
+			beep.Play ();
+		}
 	}
+
 	[PunRPC]
 	public void PlayBell () {
 		if (!bell.isPlaying)

@@ -407,7 +407,7 @@ public class GameManager : MonoBehaviourPunCallbacks
 
         AudioManager.Instance.RPCPlayBell();
         Debug.Log("Ding attack start " + CurrentPlayer);
-        AudioManager.Instance.PlayMetronome();
+        //AudioManager.Instance.PlayMetronome();
         isReadingMove = true;
 
         yield return new WaitForSeconds(timeForMatch);
