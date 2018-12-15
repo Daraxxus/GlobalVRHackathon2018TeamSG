@@ -28,7 +28,7 @@ public class PlayerSpawner : MonoBehaviour, IConnectionCallbacks, IMatchmakingCa
 	}
 
 	public void OnJoinedRoom () {
-		PhotonNetwork.Instantiate ("Player", photonManager.SpawnPoints[PhotonNetwork.CurrentRoom.PlayerCount - 1].position, Quaternion.identity, 0);
+		PhotonNetwork.Instantiate ("Player", photonManager.SpawnPoints[PhotonNetwork.CurrentRoom.PlayerCount - 1].position, photonManager.SpawnPoints[PhotonNetwork.CurrentRoom.PlayerCount - 1].rotation, 0);
 	}
 
 	public void OnConnected () { }
