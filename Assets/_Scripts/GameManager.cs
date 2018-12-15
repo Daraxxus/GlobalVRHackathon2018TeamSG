@@ -270,16 +270,14 @@ public class GameManager : MonoBehaviourPunCallbacks {
                         Player1.HP -= 1;
                         Player1.MyFighter.RPCPlayDamaged ();
                         Player1.FighterAnim.RPCPlayHit ();
-                        if (OnPlayerHealthChangeEvent != null)
-                            OnPlayerHealthChangeEvent ((float) Player1.HP / maxHP, Players.Player1);
+                        OnPlayerHealthChangeEvent?.Invoke((float)Player1.HP / maxHP, Players.Player1);
                         break;
 
                     case Players.Player2:
                         Player2.HP -= 1;
                         Player2.MyFighter.RPCPlayDamaged ();
                         Player2.FighterAnim.RPCPlayHit ();
-                        if (OnPlayerHealthChangeEvent != null)
-                            OnPlayerHealthChangeEvent ((float)Player2.HP / maxHP, Players.Player2);
+                        OnPlayerHealthChangeEvent?.Invoke((float)Player2.HP / maxHP, Players.Player2);
                         break;
 
                 }
@@ -308,10 +306,12 @@ public class GameManager : MonoBehaviourPunCallbacks {
         while (Metronome.Instance.Ticked) {
             switch (CurrentPlayer) {
                 case Players.Player1:
-                    moveToAdd = Player1.MyMoveTracker.currentDetectedMove;
+                    if (moveToAdd == null)
+                        moveToAdd = Player1.MyMoveTracker.currentDetectedMove;
                     break;
                 case Players.Player2:
-                    moveToAdd = Player2.MyMoveTracker.currentDetectedMove;
+                    if (moveToAdd == null)
+                        moveToAdd = Player2.MyMoveTracker.currentDetectedMove;
                     break;
             }
 
@@ -403,8 +403,8 @@ public class GameManager : MonoBehaviourPunCallbacks {
             SetPlayerHealth ();
         }
         Debug.Log("Current round maxHP is " + maxHP);
-        OnPlayerHealthChangeEvent((float) Player1.HP / maxHP, Players.Player1);
-        OnPlayerHealthChangeEvent((float) Player2.HP / maxHP, Players.Player2);
+        OnPlayerHealthChangeEvent?.Invoke((float)Player1.HP / maxHP, Players.Player1);
+        OnPlayerHealthChangeEvent?.Invoke((float) Player2.HP / maxHP, Players.Player2);
 
         AudioManager.Instance.RPCPlayBell ();
         Debug.Log ("Dingalinga action start");
