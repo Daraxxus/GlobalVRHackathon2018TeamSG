@@ -42,12 +42,12 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
     public int CountdownTimer = 0;
 
-    [SerializeField] private readonly int timeTillMatchStart = 3;
-    [SerializeField] private readonly int timeForMatch = 5;
-    [SerializeField] private readonly int timeBetweenTurns = 1;
-    [SerializeField] private readonly int timeAfterMatch = 5;
-    [SerializeField] private readonly float penaltyTime = 0.5f;
-    [SerializeField] private readonly float timingWindow = 0.6f;
+    [SerializeField] private int timeTillMatchStart = 3;
+    [SerializeField] private int timeForMatch = 5;
+    [SerializeField] private int timeBetweenTurns = 1;
+    [SerializeField] private int timeAfterMatch = 5;
+    [SerializeField] private float penaltyTime = 0.5f;
+    [SerializeField] private float timingWindow = 0.6f;
 
     private bool isTimerRunning = false;
     private bool isUnderPenalty = false;
