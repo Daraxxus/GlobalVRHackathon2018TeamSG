@@ -2,8 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VRTK;
 
-public class EnterLobbyButton : MonoBehaviour {
+public class EnterLobbyButton : VRTK_InteractableObject {
     [SerializeField] private GameObject lightCluster;
     [SerializeField] private GameObject ring;
     [SerializeField] private float scaleTime = 20.0f;
@@ -14,29 +15,39 @@ public class EnterLobbyButton : MonoBehaviour {
     private bool isSelected = false;
     private bool isScaling = false;
 
-    private void Awake()
+    protected override void Awake()
     {
         originalScale = ring.transform.localScale;
         scaledFactor = originalScale.x + 0.2f;
     }
+    public override void StartUsing(VRTK_InteractUse usingObject)
+    {
+        base.StartUsing(usingObject);
+        Selected();
+    }
 
-    // Update is called once per frame
-    void Update () {
-		if (Input.GetKeyDown(KeyCode.X))
-        {
-            Selected();
-        }
+    public override void StopUsing(VRTK_InteractUse usingObject)
+    {
+        base.StopUsing(usingObject);
+        DeSelected();
+    }
+    //   // Update is called once per frame
+    //   void Update () {
+    //	if (Input.GetKeyDown(KeyCode.X))
+    //       {
+    //           Selected();
+    //       }
 
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            DeSelected();
-        }
+    //       if (Input.GetKeyDown(KeyCode.C))
+    //       {
+    //           DeSelected();
+    //       }
 
-        if (Input.GetKeyDown(KeyCode.V))
-        {
-            ChangeScene();
-        }
-	}
+    //       if (Input.GetKeyDown(KeyCode.V))
+    //       {
+    //           ChangeScene();
+    //       }
+    //}
 
     public void ChangeScene()
     {
