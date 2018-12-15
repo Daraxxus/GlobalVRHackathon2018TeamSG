@@ -216,7 +216,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
             {
                 if (!isUnderPenalty)
                 {
-                    StartCoroutine(Penalty());
+                    //StartCoroutine(Penalty());
                 }
             }
         }
@@ -227,7 +227,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         moveToAdd = null;
 
         if (!isUnderPenalty) {
-            //StartCoroutine (RecordWithinTimeFrame ());
+            StartCoroutine (RecordWithinTimeFrame ());
         } else {
             moveToAdd = moveSetsList.Neutral;
             AddPlayerMoveToList ();
