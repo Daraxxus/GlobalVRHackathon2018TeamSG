@@ -6,6 +6,7 @@ public class SelectAnim : MonoBehaviour {
 
 	// Use this for initialization
 	[SerializeField] Animator anim;
+    public Animator Anim { get { return anim; } }
 
 	void Start () {
 		anim = GetComponent<Animator>();
