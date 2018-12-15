@@ -3573,7 +3573,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 8ef4fb6ba6aa05643b1c1e4f19ba98f3, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1

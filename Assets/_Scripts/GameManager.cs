@@ -52,7 +52,6 @@ public class GameManager : MonoBehaviourPunCallbacks {
     [SerializeField] private int timeBetweenTurns = 1;
     [SerializeField] private int timeAfterMatch = 5;
     [SerializeField] private float penaltyTime = 0.5f;
-    [SerializeField] private float timingWindow = 0.6f;
 
     private bool isTimerRunning = false;
     private bool isUnderPenalty = false;
@@ -105,6 +104,11 @@ public class GameManager : MonoBehaviourPunCallbacks {
     public void StartGame () {
         IsGameRunning = true;
         CurrentTurnState = TurnState.Neutral;
+
+        CurrentPlayer = Players.Player1;
+        AttackingPlayer = CurrentPlayer;
+        DefendingPlayer = Players.Player2;
+
         currentRound = 1;
         timeForMatch = 5;
         WinningPlayers.Clear ();
@@ -127,16 +131,6 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
                 //Attack = Attacking player perform actions
             case TurnState.Attack:
-                switch (CurrentPlayer) {
-                    case Players.Player1:
-                        Player1.MyMoveTracker.RPCAttackMode (true);
-                        break;
-
-                    case Players.Player2:
-                        Player2.MyMoveTracker.RPCAttackMode (true);
-                        break;
-                }
-
                 if (!isTimerRunning) {
                     StartCoroutine (AttackState ());
                 }
@@ -145,17 +139,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 break;
 
                 //Defend = Defending player tries to copy actions
-            case TurnState.Defend:
-                switch (CurrentPlayer) {
-                    case Players.Player1:
-                        Player1.MyMoveTracker.RPCAttackMode (false);
-                        break;
-
-                    case Players.Player2:
-                        Player2.MyMoveTracker.RPCAttackMode (false);
-                        break;
-                }
-
+            case TurnState.Defend:  
                 if (!isTimerRunning) {
                     StartCoroutine (DefendState ());
                 }
@@ -329,6 +313,28 @@ public class GameManager : MonoBehaviourPunCallbacks {
     IEnumerator NeutralState () {
         isTimerRunning = true;
 
+        switch (AttackingPlayer)
+        {
+            case Players.Player1:
+                Player1.MyMoveTracker.RPCAttackMode(true);
+                break;
+
+            case Players.Player2:
+                Player2.MyMoveTracker.RPCAttackMode(true);
+                break;
+        }
+
+        switch (DefendingPlayer)
+        {
+            case Players.Player1:
+                Player1.MyMoveTracker.RPCAttackMode(false);
+                break;
+
+            case Players.Player2:
+                Player2.MyMoveTracker.RPCAttackMode(false);
+                break;
+        }
+     
         TVController.instance?.StartSeq ();
         //Wait for few seconds   
         for (int i = 0; i < timeTillMatchStart; i++) {
@@ -349,8 +355,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
         Metronome.Instance.StopMetronome ();
         Metronome.Instance.StartMetronome ();
-        AttackingPlayer = CurrentPlayer;
-
+        
         AudioManager.Instance.RPCPlayBell ();
         Debug.Log ("Ding attack start " + CurrentPlayer);
         //AudioManager.Instance.PlayMetronome();
@@ -377,7 +382,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
         Metronome.Instance.StopMetronome ();
         Metronome.Instance.StartMetronome ();
-        DefendingPlayer = CurrentPlayer;
+
         AudioManager.Instance.RPCPlayBell ();
         Debug.Log ("Ding defense start " + CurrentPlayer);
         isReadingMove = true;
@@ -477,7 +482,9 @@ public class GameManager : MonoBehaviourPunCallbacks {
             //switch player
             //set turn to attack again
 
-            //SwitchCurrentPlayer();
+            AttackingPlayer = CurrentPlayer;
+            DefendingPlayer = CurrentPlayer == Players.Player1 ? Players.Player2 : Players.Player1;
+
             AttackingPlayerMoves.Clear ();
             DefendingPlayerMoves.Clear ();
 

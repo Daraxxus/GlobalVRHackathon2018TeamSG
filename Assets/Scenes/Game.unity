@@ -2856,36 +2856,6 @@ Prefab:
       propertyPath: m_isInputParsingRequired
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 114599119635804628, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 224148549272477594, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_AnchoredPosition.x
-      value: -78
-      objectReference: {fileID: 0}
-    - target: {fileID: 224611762558593330, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_AnchoredPosition.x
-      value: 71
-      objectReference: {fileID: 0}
-    - target: {fileID: 224611762558593330, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_AnchoredPosition.y
-      value: -41
-      objectReference: {fileID: 0}
-    - target: {fileID: 224148549272477594, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_AnchoredPosition.y
-      value: -40.999985
-      objectReference: {fileID: 0}
-    - target: {fileID: 114321563305730088, guid: e298a7767508a854ea42a3849960a9ac,
-        type: 2}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e298a7767508a854ea42a3849960a9ac, type: 2}
   m_IsPrefabAsset: 0
@@ -7281,7 +7251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   beatPerMinute: 60
-  timingWindow: 0.8
+  timingWindow: 0.6
 --- !u!4 &1543493207
 Transform:
   m_ObjectHideFlags: 0
@@ -7417,7 +7387,7 @@ MonoBehaviour:
   timeBetweenTurns: 1
   timeAfterMatch: 5
   penaltyTime: 0.5
-  timingWindow: 0.8
+  timingWindow: 0.6
   moveSetsList:
     rightPunch: {fileID: 11400000, guid: b54795aaf1ebdd347b382a7534151a6f, type: 2}
     leftPunch: {fileID: 11400000, guid: 847509aac114e9a4fa664b34d2bd154c, type: 2}
