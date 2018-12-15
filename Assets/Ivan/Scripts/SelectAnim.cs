@@ -51,7 +51,7 @@ public class SelectAnim : MonoBehaviour {
 		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
 			anim.SetTrigger("jab");
 	}
-
+	[ContextMenu("oi")]
 	public void RightPunch()
 	{
 		//play animation

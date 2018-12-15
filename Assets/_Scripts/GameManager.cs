@@ -148,11 +148,11 @@ public class GameManager : MonoBehaviourPunCallbacks {
             case TurnState.Defend:
                 switch (CurrentPlayer) {
                     case Players.Player1:
-                        Player1.MyMoveTracker.RPCAttackMode (true);
+                        Player1.MyMoveTracker.RPCAttackMode (false);
                         break;
 
                     case Players.Player2:
-                        Player2.MyMoveTracker.RPCAttackMode (true);
+                        Player2.MyMoveTracker.RPCAttackMode (false);
                         break;
                 }
 
@@ -190,7 +190,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
             if (Input.GetKeyDown (KeyCode.A) || Input.GetKeyDown (KeyCode.D) || Input.GetKeyDown (KeyCode.Z) || Input.GetKeyDown (KeyCode.D)) {
                 if (!Metronome.Instance.Ticked) {
                     if (!isUnderPenalty) {
-                        StartCoroutine (Penalty ());
+                        //StartCoroutine (Penalty ());
                     }
                 }
             }
@@ -216,7 +216,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
     void RecordCurrentPlayerMove () {
         Debug.Log ("Metronome tick");
-        AudioManager.Instance.PlayBell();
+        AudioManager.Instance.PlayBell ();
         moveToAdd = null;
 
         if (!isUnderPenalty) {
@@ -244,10 +244,10 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
         switch (CurrentPlayer) {
             case Players.Player1:
-                Player1.PlayMoveOnNetwork (moveToAdd.Move);
+                Player1.PlayPlayerMoveOnNetwork (moveToAdd.Move);
                 break;
             case Players.Player2:
-                Player2.PlayMoveOnNetwork (moveToAdd.Move);
+                Player2.PlayPlayerMoveOnNetwork (moveToAdd.Move);
                 break;
         }
     }
@@ -304,24 +304,24 @@ public class GameManager : MonoBehaviourPunCallbacks {
     //------------------------------Timer Stuff--------------------------------//
     IEnumerator RecordWithinTimeFrame () {
         while (Metronome.Instance.Ticked) {
-            //Add reference to player's move proccessor here
-            if (Input.GetKeyDown (KeyCode.A)) {
-                Debug.Log ("A");
-                moveToAdd = moveSetsList.LeftPunch;
-                yield return null;
-            } else if (Input.GetKeyDown (KeyCode.D)) {
-                Debug.Log ("D");
-                moveToAdd = moveSetsList.RightPunch;
-                yield return null;
-            } else if (Input.GetKeyDown (KeyCode.Z)) {
-                Debug.Log ("Z");
-                moveToAdd = moveSetsList.LeftDodge;
-                yield return null;
-            } else if (Input.GetKeyDown (KeyCode.C)) {
-                Debug.Log ("C");
-                moveToAdd = moveSetsList.RightDodge;
-                yield return null;
-            }
+            // //Add reference to player's move proccessor here
+            // if (Input.GetKeyDown (KeyCode.A)) {
+            //     Debug.Log ("A");
+            //     moveToAdd = moveSetsList.LeftPunch;
+            //     yield return null;
+            // } else if (Input.GetKeyDown (KeyCode.D)) {
+            //     Debug.Log ("D");
+            //     moveToAdd = moveSetsList.RightPunch;
+            //     yield return null;
+            // } else if (Input.GetKeyDown (KeyCode.Z)) {
+            //     Debug.Log ("Z");
+            //     moveToAdd = moveSetsList.LeftDodge;
+            //     yield return null;
+            // } else if (Input.GetKeyDown (KeyCode.C)) {
+            //     Debug.Log ("C");
+            //     moveToAdd = moveSetsList.RightDodge;
+            //     yield return null;
+            // }
 
             switch (CurrentPlayer) {
                 case Players.Player1:
@@ -339,19 +339,20 @@ public class GameManager : MonoBehaviourPunCallbacks {
             moveToAdd = moveSetsList.Neutral;
         }
 
+        Debug.Log (string.Format ("{0} did {1}", CurrentPlayer, moveToAdd));
         AddPlayerMoveToList ();
     }
 
     IEnumerator NeutralState () {
         isTimerRunning = true;
 
-        TVController.instance?.StartSeq();
+        TVController.instance?.StartSeq ();
         //Wait for few seconds   
         for (int i = 0; i < timeTillMatchStart; i++) {
             CountdownTimer = timeTillMatchStart - i;
             Debug.Log (CurrentTurnState + " " + (timeTillMatchStart - i));
             //beep
-            AudioManager.Instance.PlayBeep();
+            AudioManager.Instance.PlayBeep ();
             yield return new WaitForSeconds (1);
         }
 
@@ -439,40 +440,50 @@ public class GameManager : MonoBehaviourPunCallbacks {
             }
 
             CheckMove (AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
-            yield return new WaitForSeconds (1);
+            yield return new WaitForSeconds (2.0f);
         }
 
         Debug.Log ("All actions have been done.");
 
-        if (Player1.HP != 0 || Player2.HP != 0) {
+        if (Player1.HP > 0 && Player2.HP > 0) {
             //if no player is KO-ed yet
             //switch player
             //set turn to attack again
 
             //SwitchCurrentPlayer();
-            isTimerRunning = false;
             AttackingPlayerMoves.Clear ();
             DefendingPlayerMoves.Clear ();
 
             Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
             Player2.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
+
+            yield return new WaitForSeconds (1.5f);
+            isTimerRunning = false;
             CurrentTurnState = TurnState.Neutral;
         } else {
             //If one player is KO-ed
-            if (Player1.HP == 0) {
+            if (Player1.HP <= 0) {
                 //if player 1 ko player 2 wins
                 WinningPlayers.Add (Players.Player2);
                 Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
                 p2Score++;
-                ScoreBoard.instance.UpdateBoard(false, p2Score);
+                
+                if(ScoreBoard.instance != null)
+                    ScoreBoard.instance.UpdateBoard (false, p2Score);
+
+                yield return new WaitForSeconds (2.0f);
             }
 
-            if (Player2.HP == 0) {
+            if (Player2.HP <= 0) {
                 //if player 2 ko player 1 wins
                 WinningPlayers.Add (Players.Player1);
-                Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
+                Player2.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos (true);
                 p1Score++;
-                ScoreBoard.instance.UpdateBoard(true, p1Score);
+
+                if(ScoreBoard.instance != null)
+                    ScoreBoard.instance.UpdateBoard (true, p1Score);
+
+                 yield return new WaitForSeconds (2.0f);
             }
 
             //move on to next round
@@ -490,16 +501,15 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 IsGameRunning = false;
                 isTimerRunning = false;
             } else {
-                CurrentTurnState = TurnState.Neutral;
-                isTimerRunning = false;
-
                 AttackingPlayerMoves.Clear ();
                 DefendingPlayerMoves.Clear ();
                 Debug.Log ("reset me pls");
                 Player1.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
                 Player2.FighterAnim.GetComponent<PlayerFighter> ().RPCResetPos ();
                 ResetHealth ();
-                //SwitchCurrentPlayer();
+                yield return new WaitForSeconds (1.5f);
+                isTimerRunning = false;
+                CurrentTurnState = TurnState.Neutral;   
             }
         }
     }
