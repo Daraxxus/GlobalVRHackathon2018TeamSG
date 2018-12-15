@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class AnimList : MonoBehaviour {
-
 	public delegate void PlayAnimation();
 	public static event PlayAnimation playEntry;
 	[SerializeField] List<PlayAnimation> atkList = new List<PlayAnimation>();

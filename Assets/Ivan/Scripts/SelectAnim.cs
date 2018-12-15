@@ -6,24 +6,43 @@ public class SelectAnim : MonoBehaviour {
 
 	// Use this for initialization
 	[SerializeField] Animator anim;
-	AnimList animList;
+
 	void Start () {
 		anim = GetComponent<Animator>();
-		animList = FindObjectOfType<AnimList>();
-		AnimList.playEntry += Entry;
 	}
 	
 	// Update is called once per frame
 	void Update () {
-
 	}
-
-	public void Entry()
+	public void PlayAnim (MoveSet moveSetToPlay)
+	{
+		switch(moveSetToPlay)
+		{
+			case MoveSet.RightPunch:
+			RightPunch();
+			break;
+			case MoveSet.LeftPunch:
+			LeftPunch();
+			break;
+			case MoveSet.DodgeLeft:
+			Ldodge();
+			break;
+			case MoveSet.DodgeRight:
+			Rdodge();
+			break;
+			case MoveSet.Neutral:
+			break;
+		}
+	}
+	public float Entry()
 	{
 		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+		{
 			anim.SetTrigger("entry");
-		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Entry"))
-			animList.stage = AnimList.Stage.PLAY;
+			return anim.GetCurrentAnimatorClipInfo(0).Length;
+		}
+			
+		return 0f;
 	}
 
 	public void LeftPunch()
@@ -62,5 +81,11 @@ public class SelectAnim : MonoBehaviour {
 		//play animation
 		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
 			anim.SetTrigger("Rdodge");
+	}
+	public void Hit()
+	{
+		//play animation
+		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+			anim.SetTrigger("hit");
 	}
 }
