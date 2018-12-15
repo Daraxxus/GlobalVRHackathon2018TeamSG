@@ -384,6 +384,10 @@ Prefab:
       propertyPath: m_Name
       value: VRControllers
       objectReference: {fileID: 0}
+    - target: {fileID: 1757879155962678, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
+      propertyPath: m_Name
+      value: MoveTracker
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
   m_IsPrefabAsset: 0
