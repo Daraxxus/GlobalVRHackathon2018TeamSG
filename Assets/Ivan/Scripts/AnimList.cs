@@ -5,13 +5,14 @@ using UnityEngine;
 public class AnimList : MonoBehaviour {
 
 	public delegate void PlayAnimation();
+	public static event PlayAnimation playEntry;
 	[SerializeField] List<PlayAnimation> atkList = new List<PlayAnimation>();
 	[SerializeField] List<PlayAnimation> defList = new List<PlayAnimation>();
 	public enum Stage
 	{
 		ATTACK, DEFEND, PLAY, NEW, WALK
 	};
-	Stage stage;
+	public Stage stage;
 
 	// Use this for initialization
 	void Start () 
@@ -28,6 +29,8 @@ public class AnimList : MonoBehaviour {
 			case Stage.DEFEND:
 			break;
 			case Stage.WALK:
+			if(playEntry != null)
+				playEntry();
 			break;
 			case Stage.PLAY:
 			PlayAnim();
@@ -37,7 +40,7 @@ public class AnimList : MonoBehaviour {
 			break;
 		}
 	}
-	
+
 	public void AddAtkAnimation(PlayAnimation attack_Anim) 
 	{
 		atkList.Add(attack_Anim);
