@@ -12,9 +12,15 @@ public class GameManager : MonoBehaviour
 
     //------------------------------Players--------------------------------//
     public PlayerBoxer Player1 { get; set; }
-    public PlayerBoxer Player2 { get; set; }
+    public PlayerBoxer Player2 { get; set; } 
+
     private enum Players { Player1, Player2 }
     private Players CurrentPlayer = Players.Player1;
+
+    private Players AttackingPlayer = Players.Player1;
+    private Players DefendingPlayer = Players.Player2;
+    private List<bool> hitBools = new List<bool>();
+    private List<Players> WinningPlayers = new List<Players>();
 
     //------------------------------Turn States--------------------------------//
     //Attack = Attacking player perform actions
@@ -72,6 +78,7 @@ public class GameManager : MonoBehaviour
             Debug.LogError("You have two instance of " + this.name + " in this scene.");
 
         IsGameRunning = true;
+
         Metronome.Instance.OnBeatDownEvent += RecordCurrentPlayerMove;
     }
 
@@ -82,11 +89,13 @@ public class GameManager : MonoBehaviour
             GameLoop();
     }
 
+    //------------------------------Game Loop--------------------------------//
     public void StartGame()
     {
         IsGameRunning = true;
         CurrentTurnState = TurnState.Neutral;
         currentRound = 1;
+        WinningPlayers.Clear();
     }
 
     void GameLoop()
@@ -141,6 +150,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //------------------------------Move Recording--------------------------------//
     void ReadCurrentPlayerMove()
     {
         if (isReadingMove)
@@ -188,6 +198,41 @@ public class GameManager : MonoBehaviour
             case TurnState.Neutral:
             case TurnState.Action:
                 return;
+        }
+    }
+
+    void CheckMove(BaseMove attackingMove, BaseMove defendingMove)
+    {
+        //check if attacking player's move is countered by the defending player
+        if (attackingMove.CounterMove != MoveSet.Neutral)
+        {
+            hitBools.Add(defendingMove.Move == attackingMove.CounterMove);
+        }
+        else
+        {
+            hitBools.Add(false);
+        }
+    }
+
+    Players CheckResults ()
+    {
+        int hitCounter = 0;
+
+        foreach (bool isHit in hitBools)
+        {
+            if (isHit)
+            {
+                hitCounter++;
+            }
+        }
+
+        if (hitCounter * 2 > hitBools.Count)
+        {
+            return AttackingPlayer;
+        }
+        else
+        {
+            return DefendingPlayer;
         }
     }
 
@@ -253,7 +298,6 @@ public class GameManager : MonoBehaviour
     IEnumerator AttackState()
     {
         isTimerRunning = true;
-
         Metronome.Instance.StopMetronome();
         Metronome.Instance.StartMetronome();
 
@@ -302,16 +346,24 @@ public class GameManager : MonoBehaviour
     IEnumerator ActionState()
     {
         isTimerRunning = true;
+        hitBools.Clear();
         Debug.Log("Dingalinga action start");
 
         if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError("One or more actions have either been not recorded or over recorded");
-        for (int i = 1; i < AttackingPlayerMoves.Count; i++)
+        for (int i = 0; i < AttackingPlayerMoves.Count; i++)
         {
-            //Play animation for AttackingPlayerMove[i] and DefendingPlayerMove[i]
+            Debug.Log(AttackingPlayerMoves[i] + " goes against " + DefendingPlayerMoves[i]);
+            CheckMove(AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
+            Debug.Log("Attacking has hit other player? " + hitBools[i]);
             yield return new WaitForSeconds(1);
         }
 
         Debug.Log("All actions have been done.");
+
+        Players Winner = CheckResults();
+        WinningPlayers.Add(Winner);
+
+        Debug.Log("Winner of this round is " + Winner);
 
         currentRound++;
         if (currentRound > noOfRounds)
