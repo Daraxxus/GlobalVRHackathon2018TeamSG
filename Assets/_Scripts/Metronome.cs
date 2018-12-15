@@ -43,6 +43,8 @@ public class Metronome : MonoBehaviour
     public void StopMetronome()
     {
         StopAllCoroutines();
+        Ticked = false;
+        testCube.SetActive(false);
     }
 
     IEnumerator Tick()
@@ -50,7 +52,7 @@ public class Metronome : MonoBehaviour
         Ticked = false;
         testCube.SetActive(true);
 
-        yield return new WaitForSeconds((60.0f / (float)beatPerMinute) + timingWindow);
+        yield return new WaitForSeconds(60.0f / (float)beatPerMinute);
 
         Ticked = true;
         testCube.SetActive(false);

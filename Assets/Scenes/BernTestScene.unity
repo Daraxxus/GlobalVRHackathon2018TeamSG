@@ -113,6 +113,12 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &153104798 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114063009109388552, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+    type: 2}
+  m_PrefabInternal: {fileID: 1106771586}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
 --- !u!1001 &351920185
 Prefab:
   m_ObjectHideFlags: 0
@@ -252,6 +258,12 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &580597008 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114063009109388552, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+    type: 2}
+  m_PrefabInternal: {fileID: 351920185}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
 --- !u!1 &755470707
 GameObject:
   m_ObjectHideFlags: 0
@@ -371,6 +383,10 @@ Prefab:
     - target: {fileID: 1292524637949208, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
       propertyPath: m_Name
       value: VRControllers
+      objectReference: {fileID: 0}
+    - target: {fileID: 1757879155962678, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
+      propertyPath: m_Name
+      value: MoveTracker
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
@@ -667,6 +683,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &1638467943 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114063009109388552, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+    type: 2}
+  m_PrefabInternal: {fileID: 2095497758}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+--- !u!114 &1918283154 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114063009109388552, guid: 0b4ad64cbd7e77841bf8b9a1c0fb6658,
+    type: 2}
+  m_PrefabInternal: {fileID: 1125663843}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
 --- !u!1001 &2095497758
 Prefab:
   m_ObjectHideFlags: 0
@@ -732,6 +760,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2125542315}
+  - component: {fileID: 2125542316}
   m_Layer: 0
   m_Name: BoxingTV
   m_TagString: Untagged
@@ -746,8 +775,8 @@ Transform:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 2125542314}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 11.31, z: 1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1, y: 12.69, z: 5}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_Children:
   - {fileID: 1332940087}
   - {fileID: 2095497759}
@@ -757,3 +786,30 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2125542316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 2125542314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e1e41470c7c0441bf4652dd15fb7d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMeshProUGUIs:
+  - {fileID: 1638467943}
+  - {fileID: 1918283154}
+  - {fileID: 153104798}
+  - {fileID: 580597008}
+  startingSeq:
+  - Text: 3
+    TextDelay: 0
+  - Text: 2
+    TextDelay: 0.5
+  - Text: 1
+    TextDelay: 0.5
+  - Text: GO!
+    TextDelay: 0.5
+  - Text: 
+    TextDelay: 0.5

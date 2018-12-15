@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallback {
     public int HP { get; set; }
-	[SerializeField] private MeshRenderer mesh;
+	[SerializeField] private Renderer mesh;
 	private int playerNumber;
 
 	public void OnPhotonInstantiate (PhotonMessageInfo info) {
@@ -33,7 +33,8 @@ public class PlayerBoxer : MonoBehaviourPunCallbacks, IPunInstantiateMagicCallba
 	private void NetworkMove (byte moveByte) {
 		MoveSet newMove = (MoveSet) moveByte;
 		Debug.Log(string.Format("Player {0} did {1}.", playerNumber, newMove));
-		//Play Anim
+        //Play Anim
+        GetComponent<SelectAnim>().PlayAnim(newMove);
 	}
 	private Color GetColor (int colorChoice) {
 		switch (colorChoice) {

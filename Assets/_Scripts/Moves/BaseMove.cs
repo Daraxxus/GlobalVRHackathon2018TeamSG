@@ -7,5 +7,5 @@ public class BaseMove : ScriptableObject, IMove
     public MoveSet Move { get { return move; } }
 
     [SerializeField] private MoveSet counterMove;
-    public MoveSet CounterMove { get { return move; } }
+    public MoveSet CounterMove { get { return counterMove; } }
 }
