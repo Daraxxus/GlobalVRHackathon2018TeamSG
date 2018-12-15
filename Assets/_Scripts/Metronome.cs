@@ -27,21 +27,7 @@ public class Metronome : MonoBehaviour
             Instance = this;
         else
             Debug.LogError("You have two instance of " + this.name + " in this scene.");
-
-        //OnBeatDownEvent += TickedMe;
-        //StartMetronome();
     }
-
-    //private void Update()
-    //{
-    //    if (Ticked)
-    //        Debug.Log("Bool ticked");
-    //}
-
-    //void TickedMe ()
-    //{
-    //    Debug.Log("Delegate ticked");
-    //}
 
     /// <summary>
     /// Start metronome 
@@ -64,7 +50,7 @@ public class Metronome : MonoBehaviour
         Ticked = false;
         testCube.SetActive(true);
 
-        yield return new WaitForSeconds(60.0f / (float)beatPerMinute);
+        yield return new WaitForSeconds((60.0f / (float)beatPerMinute) + timingWindow);
 
         Ticked = true;
         testCube.SetActive(false);

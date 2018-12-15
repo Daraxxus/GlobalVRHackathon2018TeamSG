@@ -19,7 +19,6 @@ public class GameManager : MonoBehaviour
 
     private Players AttackingPlayer = Players.Player1;
     private Players DefendingPlayer = Players.Player2;
-    private List<bool> hitBools = new List<bool>();
     private List<Players> WinningPlayers = new List<Players>();
 
     //------------------------------Turn States--------------------------------//
@@ -39,6 +38,8 @@ public class GameManager : MonoBehaviour
     //------------------------------Timers--------------------------------//
     [SerializeField] private int noOfRounds = 5;
     private int currentRound = 1;
+
+    public int CountdownTimer = 0;
 
     [SerializeField] private int timeTillMatchStart = 3;
     [SerializeField] private int timeForMatch = 5;
@@ -206,35 +207,18 @@ public class GameManager : MonoBehaviour
         //check if attacking player's move is countered by the defending player
         if (attackingMove.CounterMove != MoveSet.Neutral)
         {
-            hitBools.Add(defendingMove.Move == attackingMove.CounterMove);
+            
         }
         else
         {
-            hitBools.Add(false);
+            
         }
     }
 
-    Players CheckResults ()
-    {
-        int hitCounter = 0;
-
-        foreach (bool isHit in hitBools)
-        {
-            if (isHit)
-            {
-                hitCounter++;
-            }
-        }
-
-        if (hitCounter * 2 > hitBools.Count)
-        {
-            return AttackingPlayer;
-        }
-        else
-        {
-            return DefendingPlayer;
-        }
-    }
+    //Players CheckResults ()
+    //{
+        
+    //}
 
     //Players GetWinner()
     //{
@@ -301,6 +285,7 @@ public class GameManager : MonoBehaviour
         //Wait for few seconds   
         for (int i = 0; i < timeTillMatchStart; i++)
         {
+            CountdownTimer = timeTillMatchStart - i;
             Debug.Log(CurrentTurnState + " " + (timeTillMatchStart - i));
             yield return new WaitForSeconds(1);
         }
@@ -361,7 +346,6 @@ public class GameManager : MonoBehaviour
     IEnumerator ActionState()
     {
         isTimerRunning = true;
-        hitBools.Clear();
         Debug.Log("Dingalinga action start");
 
         if (AttackingPlayerMoves.Count != DefendingPlayerMoves.Count) Debug.LogError("One or more actions have either been not recorded or over recorded");
@@ -369,16 +353,15 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log(AttackingPlayerMoves[i] + " goes against " + DefendingPlayerMoves[i]);
             CheckMove(AttackingPlayerMoves[i], DefendingPlayerMoves[i]);
-            Debug.Log("Attacking has hit other player? " + hitBools[i]);
             yield return new WaitForSeconds(1);
         }
 
         Debug.Log("All actions have been done.");
 
-        Players Winner = CheckResults();
-        WinningPlayers.Add(Winner);
+        //Players Winner = CheckResults();
+        //WinningPlayers.Add(Winner);
 
-        Debug.Log("Winner of this round is " + Winner);
+        //Debug.Log("Winner of this round is " + Winner);
 
         currentRound++;
         if (currentRound > noOfRounds)
