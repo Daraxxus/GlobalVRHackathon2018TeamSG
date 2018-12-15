@@ -9,6 +9,7 @@ public class RFX4_DeactivateByTime : MonoBehaviour {
 	// Use this for initialization
 	void OnEnable ()
 	{
+        CancelInvoke();
 	    canUpdateState = true;
 	}
 
