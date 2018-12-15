@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class AudioManager : Singleton<AudioManager> {
 
-	[SerializeField] AudioSource bell;
+    [SerializeField] AudioSource bell;
+	[SerializeField] AudioSource metronome;
 	[SerializeField] List<AudioSource> audienceList;
 	[SerializeField] AudioSource beep;
 	[SerializeField] List<AudioSource> hitSoundList;
@@ -21,11 +22,19 @@ public class AudioManager : Singleton<AudioManager> {
 	void Update () {
 		PlayAudience();
 	}
+    
+    public void PlayBell()
+    {
+        if (!bell.isPlaying)
+        {
+            bell.Play();
+        }
+    }
 
-	public void PlayBell()
+	public void PlayMetronome()
 	{
-		if(!bell.isPlaying)
-			bell.Play();
+		if(!metronome.isPlaying)
+			metronome.Play();
 	}
 
 	public void PlayAudience()

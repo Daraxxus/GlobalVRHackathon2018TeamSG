@@ -181,9 +181,6 @@ public class GameManager : MonoBehaviourPunCallbacks
                 }
 
                 ReadCurrentPlayerMove();
-                //Record move everytime timer ticks
-                //After time, play ding
-                //AudioManager.Instance.PlayBell();
                 break;
 
             //Action = Boxer in rink fight each other with pre-determined actions
@@ -248,7 +245,7 @@ public class GameManager : MonoBehaviourPunCallbacks
     void RecordCurrentPlayerMove()
     {
         Debug.Log("Metronome tick");
-        AudioManager.Instance.PlayBell();
+        AudioManager.Instance.PlayMetronome();
         moveToAdd = null;
 
         if (!isUnderPenalty)
@@ -429,6 +426,7 @@ public class GameManager : MonoBehaviourPunCallbacks
         AttackingPlayer = CurrentPlayer;
 
         Debug.Log("Ding attack start " + CurrentPlayer);
+        AudioManager.Instance.PlayMetronome();
         isReadingMove = true;
 
         yield return new WaitForSeconds(timeForMatch);
