@@ -391,7 +391,7 @@ public class GameManager : MonoBehaviourPunCallbacks
             AudioManager.Instance.RPCPlayBeep();
             yield return new WaitForSeconds(1);
         }
-
+        
         //CurrentTurnState++ <- goes into attack
         CurrentTurnState = TurnState.Attack;
         isTimerRunning = false;

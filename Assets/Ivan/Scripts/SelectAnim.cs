@@ -7,7 +7,7 @@ public class SelectAnim : MonoBehaviourPun {
 
 	// Use this for initialization
 	[SerializeField] Animator anim;
-    public Animator Anim { get { return anim; } }
+	public Animator Anim { get { return anim; } }
 
 	// mini-fighter effects
 	[SerializeField] private ParticleSystem hitLanded;
@@ -58,9 +58,10 @@ public class SelectAnim : MonoBehaviourPun {
 
 	public void RightPunch () {
 		//play animation
-		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle"))
+		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {
 			anim.SetTrigger ("cross");
-		PlayRPunch ();
+			PlayRPunch ();
+		}
 	}
 
 	public void L_UpperCut () {
@@ -88,7 +89,8 @@ public class SelectAnim : MonoBehaviourPun {
 		//play animation
 		if (anim.GetCurrentAnimatorStateInfo (0).IsName ("Fighting Idle")) {
 			anim.SetTrigger ("hit");
-			hitLanded.Play ();
+			if (hitLanded != null)
+				hitLanded.Play ();
 			AudioManager.Instance.PlayHit ();
 		}
 
@@ -123,10 +125,12 @@ public class SelectAnim : MonoBehaviourPun {
 	}
 
 	public void PlayLPunch () {
-		punchLeft.SetActive (true);
+		if (punchLeft != null)
+			punchLeft.SetActive (true);
 	}
 
 	public void PlayRPunch () {
-		punchRight.SetActive (true);
+		if (punchRight != null)
+			punchRight.SetActive (true);
 	}
 }
