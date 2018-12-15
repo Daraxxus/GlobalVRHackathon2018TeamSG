@@ -88,4 +88,18 @@ public class SelectAnim : MonoBehaviour {
 		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
 			anim.SetTrigger("hit");
 	}
+
+	public void VictoryAnim()
+	{
+		//play animation
+		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+			anim.SetTrigger("win");
+	}
+
+	public void LoseAnim()
+	{
+		//play animation
+		if(anim.GetCurrentAnimatorStateInfo(0).IsName("Fighting Idle"))
+			anim.SetTrigger("lose");
+	}
 }
