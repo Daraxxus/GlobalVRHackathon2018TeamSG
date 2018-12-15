@@ -2,7 +2,7 @@
 using VRTK;
 using Photon.Pun;
 
-public class MoveTracker : MonoBehaviourPunCallbacks, IPunObservable
+public class MoveTracker : MonoBehaviourPunCallbacks
 {
     private readonly VRTK_ControllerReference leftRef;
     private readonly VRTK_ControllerReference rightRef;
@@ -20,17 +20,14 @@ public class MoveTracker : MonoBehaviourPunCallbacks, IPunObservable
     private bool initialised = false;
     private bool moveChanged = false;
     private BaseMove prevMove;
+    
+    public void RPCAttackMode(bool value){
+        photonView.RPC("ToggleAttack", RpcTarget.All, value);
+    }
 
-    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
-    {
-        if (stream.IsWriting)
-        {
-            stream.SendNext(isAttackMode? (byte)1 : (byte)0);
-        }
-        else
-        {
-            isAttackMode = (byte)stream.ReceiveNext() == 1? true: false;
-        }
+    [PunRPC]
+    private void ToggleAttack(bool value){
+        isAttackMode = value;
     }
     private void Initialise()
     {
