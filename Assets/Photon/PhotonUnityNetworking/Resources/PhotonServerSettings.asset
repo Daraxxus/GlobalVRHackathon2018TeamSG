@@ -33,4 +33,5 @@ MonoBehaviour:
   - RespawnSpaceship
   - NetworkMove
   - ToggleAttack
+  - NetworkEntry
   DisableAutoOpenWizard: 1
