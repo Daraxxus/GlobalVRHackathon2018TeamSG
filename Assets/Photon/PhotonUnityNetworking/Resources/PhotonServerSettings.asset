@@ -46,4 +46,7 @@ MonoBehaviour:
   - PlayBell
   - PlayMetronome
   - SendTick
+  - RPChp1
+  - RPChp2
+  - RPCBoard
   DisableAutoOpenWizard: 1

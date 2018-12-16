@@ -1,8 +1,9 @@
-﻿using System.Collections;
+﻿using Photon.Pun;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
-public class ScoreBoard : MonoBehaviour
+public class ScoreBoard : MonoBehaviourPun
 {
     [SerializeField] private TextMeshProUGUI scoreBoardLeft;
     [SerializeField] private TextMeshProUGUI scoreBoardRight;
@@ -16,16 +17,22 @@ public class ScoreBoard : MonoBehaviour
 
     public void UpdateBoard(bool isPlayer1, int score)
     {
-        if (isPlayer1)
-        {
-            scoreBoardLeft.text = score.ToString();
-            UpdateScore(scoreBoardLeft);
-        }
-        else
-        {
-            scoreBoardRight.text = score.ToString();
-            UpdateScore(scoreBoardRight);
-        }
+        photonView.RPC("RPCBoard", RpcTarget.AllViaServer, isPlayer1, score);
+    }
+
+    [PunRPC]
+    public void RPCBoard(bool isPlayer1, int score)
+    {
+    if (isPlayer1)
+    {
+        scoreBoardLeft.text = score.ToString();
+        UpdateScore(scoreBoardLeft);
+    }
+    else
+    {
+        scoreBoardRight.text = score.ToString();
+        UpdateScore(scoreBoardRight);
+    }
     }
 
     private IEnumerator UpdateScore(TextMeshProUGUI scoreBoard)
