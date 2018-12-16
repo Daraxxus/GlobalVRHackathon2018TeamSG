@@ -17,7 +17,7 @@ MonoBehaviour:
     AppIdVoice: 
     AppVersion: 1.0
     UseNameServer: 1
-    FixedRegion: asia
+    FixedRegion: jp
     Server: 
     Port: 0
     Protocol: 0

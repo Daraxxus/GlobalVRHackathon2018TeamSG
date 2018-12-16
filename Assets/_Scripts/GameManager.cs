@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
     //------------------------------Timers--------------------------------//
     [SerializeField] private int noOfRounds = 5;
     private int currentRound = 1;
+    private int repeatCounter = 0;
 
     public int CountdownTimer = 0;
 
@@ -111,6 +112,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
         AttackingPlayer = CurrentPlayer;
         DefendingPlayer = Players.Player2;
 
+        repeatCounter = 0;
         currentRound = 1;
         timeForMatch = 5;
         WinningPlayers.Clear ();
@@ -492,6 +494,12 @@ public class GameManager : MonoBehaviourPunCallbacks {
             //switch player
             //set turn to attack again
 
+            repeatCounter += 1;
+            if (repeatCounter % 2 == 0)
+            {
+                timeForMatch += 2;
+            }
+
             AttackingPlayer = CurrentPlayer;
             DefendingPlayer = CurrentPlayer == Players.Player1 ? Players.Player2 : Players.Player1;
 
@@ -541,10 +549,11 @@ public class GameManager : MonoBehaviourPunCallbacks {
             }
 
             //move on to next round
+            repeatCounter = 0;
             currentRound++;
 
             //if next round exceeds total number of rounds 
-            if (currentRound > noOfRounds) {
+            if (currentRound > noOfRounds || p1Score == 2 || p2Score == 2) {
                 if (WinningPlayers.Count == 0) {
                     Debug.LogError ("Something has gone horribly wrong.");
                 }
@@ -568,7 +577,9 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 isTimerRunning = false;
                 yield return new WaitForSeconds (5.0f);
                 photonView.RPC("DisconnectAllPlayers", RpcTarget.AllViaServer);
-            } else {
+            }
+            else
+            {
                 AttackingPlayer = CurrentPlayer;
                 DefendingPlayer = CurrentPlayer == Players.Player1 ? Players.Player2 : Players.Player1;
 
@@ -595,6 +606,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                         timeForMatch = 10;
                         break;
                 }
+
                 yield return new WaitForSeconds (1.5f);
                 isTimerRunning = false;
                 CurrentTurnState = TurnState.Neutral;

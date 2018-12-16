@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Name: RightDodge
   m_EditorClassIdentifier: 
   move: 2
+  counterMove: 1

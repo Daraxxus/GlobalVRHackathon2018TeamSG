@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Name: RightPunch
   m_EditorClassIdentifier: 
   move: 0
-  counterMove: 3
+  counterMove: 2
