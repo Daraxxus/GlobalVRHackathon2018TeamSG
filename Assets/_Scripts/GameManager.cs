@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using Photon.Pun;
 using Photon.Realtime;
@@ -556,8 +557,7 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 IsGameRunning = false;
                 isTimerRunning = false;
                 yield return new WaitForSeconds (5.0f);
-                PhotonNetwork.Disconnect();
-                SceneManager.LoadScene (0);
+                photonView.RPC("DisconnectAllPlayers", RpcTarget.AllViaServer);
             } else {
                 AttackingPlayer = CurrentPlayer;
                 DefendingPlayer = CurrentPlayer == Players.Player1 ? Players.Player2 : Players.Player1;
@@ -590,6 +590,13 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 CurrentTurnState = TurnState.Neutral;
             }
         }
+    }
+
+    [PunRPC]
+    private void DisconnectAllPlayers()
+    {
+        PhotonNetwork.Disconnect();
+        SceneManager.LoadScene(0);
     }
 
     public override void OnDisconnected(DisconnectCause cause)

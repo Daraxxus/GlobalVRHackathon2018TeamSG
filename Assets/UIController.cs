@@ -128,22 +128,25 @@ public class UIController : MonoBehaviour
     }
 
 
-    [PunRPC]
+  
     public void RPChp1(float perc)
     {
         photonView.RPC("UpdateHpBar1", RpcTarget.AllViaServer, perc);
     }
 
-    [PunRPC]
+    
     public void RPChp2(float perc)
     {
         photonView.RPC("UpdateHpBar2", RpcTarget.AllViaServer, perc);
     }
+
+    [PunRPC]
     public void UpdateHpBar1(float perc)
     {
         StartCoroutine(UpdateBar(perc));
     }
 
+    [PunRPC]
     public void UpdateHpBar2(float perc)
     {
         StartCoroutine(UpdateBar2(perc));
