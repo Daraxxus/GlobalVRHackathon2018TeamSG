@@ -106,21 +106,35 @@ public class UIController : MonoBehaviour
         UpdateHpBar1(percent);
     }
 
+
+
     public void OnHpChanged(float perc, GameManager.Players player)
     {
         switch (player)
         {
             case GameManager.Players.Player1:
-                UpdateHpBar1(perc);
+                RPChp1(perc);
                 break;
             case GameManager.Players.Player2:
-                UpdateBar2(perc);
+                RPChp2(perc);
                 break;
             default:
                 break;
         }
     }
 
+
+    [PunRPC]
+    public void RPChp1(float perc)
+    {
+        photonView.RPC("UpdateHpBar1", RpcTarget.AllViaServer, perc);
+    }
+
+    [PunRPC]
+    public void RPChp2(float perc)
+    {
+        photonView.RPC("UpdateHpBar2", RpcTarget.AllViaServer, perc);
+    }
     public void UpdateHpBar1(float perc)
     {
         StartCoroutine(UpdateBar(perc));

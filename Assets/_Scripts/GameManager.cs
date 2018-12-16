@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -586,6 +587,12 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 CurrentTurnState = TurnState.Neutral;
             }
         }
+    }
+
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        base.OnDisconnected(cause);
+        SceneManager.LoadScene(0);
     }
 
     IEnumerator Penalty () {
