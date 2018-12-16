@@ -36809,6 +36809,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: 64c463583f75b6c42841a43b0bb46616,
     type: 3}
   m_PrefabInternal: {fileID: 755732861}
+--- !u!1 &768054107 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1658055390004148, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 2099308229}
 --- !u!1001 &783225152
 Prefab:
   m_ObjectHideFlags: 0
@@ -67765,6 +67770,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: 64c463583f75b6c42841a43b0bb46616,
     type: 3}
   m_PrefabInternal: {fileID: 1374566323}
+--- !u!1 &1376361496 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1741242765092956, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 2099308229}
 --- !u!1001 &1381543257
 Prefab:
   m_ObjectHideFlags: 0
@@ -79595,6 +79605,11 @@ Light:
   m_UseColorTemperature: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!1 &1684669884 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1427825787169912, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 2099308229}
 --- !u!1 &1685221466
 GameObject:
   m_ObjectHideFlags: 0
@@ -91788,6 +91803,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: e37cf085cf9b4b844b48a21c6f21c5d0,
     type: 3}
   m_PrefabInternal: {fileID: 1979024726}
+--- !u!1 &1983370053 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1943494540750524, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 2099308229}
 --- !u!1001 &1990072606
 Prefab:
   m_ObjectHideFlags: 0
@@ -97377,6 +97397,11 @@ Prefab:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.size
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4741362282177652, guid: e4ed354b7e48e064db348962a4d8f6e1, type: 2}
       propertyPath: m_LocalPosition.x
       value: 0.08
@@ -97596,6 +97621,31 @@ Prefab:
       propertyPath: m_ReceiveShadows
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[0]
+      value: 
+      objectReference: {fileID: 1376361496}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[1]
+      value: 
+      objectReference: {fileID: 1983370053}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[2]
+      value: 
+      objectReference: {fileID: 1684669884}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[3]
+      value: 
+      objectReference: {fileID: 768054107}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[4]
+      value: 
+      objectReference: {fileID: 768054107}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e4ed354b7e48e064db348962a4d8f6e1, type: 2}
   m_IsPrefabAsset: 0
