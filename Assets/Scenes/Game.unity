@@ -33450,6 +33450,11 @@ Prefab:
     m_Modifications:
     - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
         type: 2}
+      propertyPath: scoreBoards.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
       propertyPath: textMeshProUGUIs.Array.size
       value: 4
       objectReference: {fileID: 0}
@@ -33695,9 +33700,53 @@ Prefab:
       propertyPath: textMeshProUGUIs.Array.data[3]
       value: 
       objectReference: {fileID: 968624108}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[0]
+      value: 
+      objectReference: {fileID: 670980722}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[1]
+      value: 
+      objectReference: {fileID: 670980721}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[2]
+      value: 
+      objectReference: {fileID: 670980720}
+    - target: {fileID: 114961057108998370, guid: e4ed354b7e48e064db348962a4d8f6e1,
+        type: 2}
+      propertyPath: scoreBoards.Array.data[3]
+      value: 
+      objectReference: {fileID: 670980719}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e4ed354b7e48e064db348962a4d8f6e1, type: 2}
   m_IsPrefabAsset: 0
+--- !u!114 &670980719 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114859469441238682, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 670980718}
+  m_Script: {fileID: 11500000, guid: 10ddc2f1a9acf28448363fecfb2f3e46, type: 3}
+--- !u!114 &670980720 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114424895918046348, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 670980718}
+  m_Script: {fileID: 11500000, guid: 10ddc2f1a9acf28448363fecfb2f3e46, type: 3}
+--- !u!114 &670980721 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114539754249338432, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 670980718}
+  m_Script: {fileID: 11500000, guid: 10ddc2f1a9acf28448363fecfb2f3e46, type: 3}
+--- !u!114 &670980722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114834862389859712, guid: e4ed354b7e48e064db348962a4d8f6e1,
+    type: 2}
+  m_PrefabInternal: {fileID: 670980718}
+  m_Script: {fileID: 11500000, guid: 10ddc2f1a9acf28448363fecfb2f3e46, type: 3}
 --- !u!1 &673263716
 GameObject:
   m_ObjectHideFlags: 0

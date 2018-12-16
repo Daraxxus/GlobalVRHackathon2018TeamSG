@@ -7,13 +7,6 @@ public class ScoreBoard : MonoBehaviourPun
 {
     [SerializeField] private TextMeshProUGUI scoreBoardLeft;
     [SerializeField] private TextMeshProUGUI scoreBoardRight;
-    public static ScoreBoard instance;
-
-    private void Start()
-    {
-        if (instance == null)
-            instance = this;
-    }
 
     public void UpdateBoard(bool isPlayer1, int score)
     {

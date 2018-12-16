@@ -512,8 +512,13 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 Player1.MyFighter.RPCResetPos (true);
                 p2Score++;
 
-                if (ScoreBoard.instance != null)
-                    ScoreBoard.instance.UpdateBoard (false, p2Score);
+                if (TVController.instance != null)
+                {
+                    foreach (ScoreBoard scoreUp in TVController.instance.scoreBoards)
+                    {
+                        scoreUp.UpdateBoard(false, p2Score);
+                    }
+                }
 
                 yield return new WaitForSeconds (2.0f);
             }
@@ -524,8 +529,13 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 Player2.MyFighter.RPCResetPos (true);
                 p1Score++;
 
-                if (ScoreBoard.instance != null)
-                    ScoreBoard.instance.UpdateBoard (true, p1Score);
+                if (TVController.instance != null)
+                {
+                    foreach (ScoreBoard scoreUp in TVController.instance.scoreBoards)
+                    {
+                        scoreUp.UpdateBoard(true, p1Score);
+                    }
+                }
 
                 yield return new WaitForSeconds (2.0f);
             }
