@@ -16,7 +16,7 @@ public class MoveTracker : MonoBehaviourPunCallbacks {
     public BaseMove leftDodge;
     public BaseMove rightDodge;
     private Transform vrCamera;
-    public bool isAttackMode { get; set; } = false;
+    public bool isAttackMode { get; set; } = true;
     private bool initialised = false;
     private bool moveChanged = false;
     private BaseMove prevMove;
@@ -71,9 +71,10 @@ public class MoveTracker : MonoBehaviourPunCallbacks {
         }
 
         if (isAttackMode) {
-            if (PunchDetected (SteamVR_Controller.Input (2).velocity) || Input.GetKey (KeyCode.A)) {
+            //Debug.Log("Left velocity " + SteamVR_Controller.Input(1).velocity + " right velocity " + SteamVR_Controller.Input(2).velocity);
+            if (PunchDetected (SteamVR_Controller.Input (1).velocity) || Input.GetKey (KeyCode.A)) {
                 currentDetectedMove = leftPunch;
-            } else if (PunchDetected (SteamVR_Controller.Input (1).velocity) || Input.GetKey (KeyCode.D)) {
+            } else if (PunchDetected (SteamVR_Controller.Input (2).velocity) || Input.GetKey (KeyCode.D)) {
                 currentDetectedMove = rightPunch;
             } else {
                 currentDetectedMove = null;
@@ -104,7 +105,7 @@ public class MoveTracker : MonoBehaviourPunCallbacks {
 
     private bool PunchDetected (Vector3 moveVelocity) {
         if (moveVelocity.magnitude > punchSpeedThreshhold) {
-            if (Vector3.Angle (moveVelocity, Vector3.forward) < punchAngleSensitivity) {
+            if (Vector3.Angle (moveVelocity, vrCamera.transform.right) < punchAngleSensitivity) {
                 return true;
             }
         }

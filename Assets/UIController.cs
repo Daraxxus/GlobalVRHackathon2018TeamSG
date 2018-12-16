@@ -28,7 +28,6 @@ public class UIController : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            return;
         }
 
         Metronome.Instance.OnBeatDownEvent += OnTick;

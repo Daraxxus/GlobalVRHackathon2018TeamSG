@@ -198,7 +198,6 @@ public class GameManager : MonoBehaviourPunCallbacks {
     void RecordCurrentPlayerMove () {
         Debug.Log ("Metronome tick");
         AudioManager.Instance.RPCPlayMetronome ();
-        moveToAdd = null;
 
         if (!isUnderPenalty) {
             StartCoroutine (RecordWithinTimeFrame ());
@@ -287,16 +286,25 @@ public class GameManager : MonoBehaviourPunCallbacks {
 
     //------------------------------Timer Stuff--------------------------------//
     IEnumerator RecordWithinTimeFrame () {
+        moveToAdd = null;
+
         while (Metronome.Instance.Ticked) {
             switch (CurrentPlayer) {
                 case Players.Player1:
                     if (moveToAdd == null)
                         moveToAdd = Player1.MyMoveTracker.currentDetectedMove;
+                        yield return null;
                     break;
                 case Players.Player2:
                     if (moveToAdd == null)
                         moveToAdd = Player2.MyMoveTracker.currentDetectedMove;
+                        yield return null;
                     break;
+            }
+
+            if (moveToAdd != null)
+            {
+                break;   
             }
 
             yield return null;
@@ -550,6 +558,9 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 PhotonNetwork.Disconnect();
                 SceneManager.LoadScene (0);
             } else {
+                AttackingPlayer = CurrentPlayer;
+                DefendingPlayer = CurrentPlayer == Players.Player1 ? Players.Player2 : Players.Player1;
+
                 AttackingPlayerMoves.Clear ();
                 DefendingPlayerMoves.Clear ();
                 Debug.Log ("reset me pls");

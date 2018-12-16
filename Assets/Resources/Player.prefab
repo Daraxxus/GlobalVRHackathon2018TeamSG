@@ -3624,9 +3624,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97950b0cb646c79429f9dd43f1f24adb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  punchAngleSensitivity: 50
-  punchSpeedThreshhold: 1.5
-  dodgeSensitivity: 20
+  punchAngleSensitivity: 65
+  punchSpeedThreshhold: 0.75
+  dodgeSensitivity: 15
   mesh: {fileID: 4964127664697772}
   leftPunch: {fileID: 11400000, guid: 847509aac114e9a4fa664b34d2bd154c, type: 2}
   rightPunch: {fileID: 11400000, guid: b54795aaf1ebdd347b382a7534151a6f, type: 2}
