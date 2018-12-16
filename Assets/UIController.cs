@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIController : MonoBehaviourPun
+public class UIController : MonoBehaviour
 {
     public static UIController instance;
     [SerializeField] private float percent;
@@ -20,7 +20,7 @@ public class UIController : MonoBehaviourPun
     [SerializeField] private TextMeshProUGUI popupText;
     [SerializeField] private TextMeshProUGUI p1Tex;
     [SerializeField] private TextMeshProUGUI p2Tex;
-
+    [SerializeField] private PhotonView photonView;
     private PlayerBoxer localPlayer;
     private bool isOne = false;
 
