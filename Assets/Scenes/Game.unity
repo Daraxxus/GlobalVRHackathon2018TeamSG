@@ -32491,8 +32491,8 @@ Transform:
   - {fileID: 1840939008}
   - {fileID: 890568412}
   - {fileID: 73180851}
-  - {fileID: 614726171}
   - {fileID: 1802111631}
+  - {fileID: 614726171}
   - {fileID: 2044915432}
   - {fileID: 1738837446}
   m_Father: {fileID: 792582059}
@@ -41239,7 +41239,10 @@ Prefab:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 1302735868}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 114241282801752118, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
+    - {fileID: 114694797941911664, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
+    - {fileID: 114170200494711854, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
   m_SourcePrefab: {fileID: 100100000, guid: 56f17d8a14625ef4db72ea6ee97b2152, type: 2}
   m_IsPrefabAsset: 0
 --- !u!1001 &867436710
