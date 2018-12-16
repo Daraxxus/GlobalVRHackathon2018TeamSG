@@ -8823,7 +8823,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &138501019
 Transform:
   m_ObjectHideFlags: 0
@@ -32491,9 +32491,9 @@ Transform:
   - {fileID: 1840939008}
   - {fileID: 890568412}
   - {fileID: 73180851}
+  - {fileID: 614726171}
   - {fileID: 1802111631}
   - {fileID: 2044915432}
-  - {fileID: 614726171}
   - {fileID: 1738837446}
   m_Father: {fileID: 792582059}
   m_RootOrder: 0
@@ -38138,7 +38138,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &792582059
 Transform:
   m_ObjectHideFlags: 0
@@ -50313,6 +50313,10 @@ Prefab:
     - target: {fileID: 4911605068035782, guid: fefdc5379aa3fd043b9f09f8e79380ef, type: 2}
       propertyPath: m_RootOrder
       value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1094486679351390, guid: fefdc5379aa3fd043b9f09f8e79380ef, type: 2}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fefdc5379aa3fd043b9f09f8e79380ef, type: 2}
@@ -86273,7 +86277,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1846183104
 Transform:
   m_ObjectHideFlags: 0
