@@ -1,11 +1,11 @@
 fileFormatVersion: 2
-guid: a4900428fc307c142bb14602df8b9680
+guid: 719295a828be25842bbd31e6d74bc792
 ModelImporter:
   serializedVersion: 23
   fileIDToRecycleName:
     100000: Body
     100002: Bottoms
-    100004: Eyelashes
+    100004: default
     100006: Eyes
     100008: Hair
     100010: mixamorig:Head
@@ -75,12 +75,12 @@ ModelImporter:
     100138: mixamorig:Spine
     100140: mixamorig:Spine1
     100142: mixamorig:Spine2
-    100144: //RootNode
-    100146: Shoes
+    100144: Shoes
+    100146: //RootNode
     100148: Tops
     400000: Body
     400002: Bottoms
-    400004: Eyelashes
+    400004: default
     400006: Eyes
     400008: Hair
     400010: mixamorig:Head
@@ -150,25 +150,25 @@ ModelImporter:
     400138: mixamorig:Spine
     400140: mixamorig:Spine1
     400142: mixamorig:Spine2
-    400144: //RootNode
-    400146: Shoes
+    400144: Shoes
+    400146: //RootNode
     400148: Tops
     2100000: Bodymat
     2100002: Hairmat
-    2100004: Bottommat
-    2100006: Topmat
-    2100008: Shoesmat
-    4300000: Eyes
-    4300002: Eyelashes
+    2100004: Shoesmat
+    2100006: Bottommat
+    2100008: Topmat
+    4300000: default
+    4300002: Eyes
     4300004: Body
     4300006: Hair
-    4300008: Bottoms
-    4300010: Tops
-    4300012: Shoes
+    4300008: Shoes
+    4300010: Bottoms
+    4300012: Tops
     9500000: //RootNode
     13700000: Body
     13700002: Bottoms
-    13700004: Eyelashes
+    13700004: default
     13700006: Eyes
     13700008: Hair
     13700010: Shoes
@@ -193,7 +193,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -246,10 +246,10 @@ ModelImporter:
     feetSpacing: 0
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
-  animationType: 2
+  animationType: 3
   humanoidOversampling: 1
   additionalBone: 0
   userData: 
