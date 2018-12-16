@@ -45,4 +45,5 @@ MonoBehaviour:
   - PlayBeep
   - PlayBell
   - PlayMetronome
+  - SendTick
   DisableAutoOpenWizard: 1
