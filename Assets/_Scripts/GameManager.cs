@@ -562,6 +562,9 @@ public class GameManager : MonoBehaviourPunCallbacks {
                 AttackingPlayer = CurrentPlayer;
                 DefendingPlayer = CurrentPlayer == Players.Player1 ? Players.Player2 : Players.Player1;
 
+                OnPlayerHealthChangeEvent?.Invoke((float)1.0f, Players.Player1);
+                OnPlayerHealthChangeEvent?.Invoke((float)1.0f, Players.Player2);
+
                 AttackingPlayerMoves.Clear ();
                 DefendingPlayerMoves.Clear ();
                 Debug.Log ("reset me pls");
