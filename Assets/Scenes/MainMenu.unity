@@ -1708,6 +1708,11 @@ MonoBehaviour:
   ring: {fileID: 1873040455}
   scaleTime: 5
   textMeshPro: {fileID: 197884627}
+  messagesThatCanShow:
+  - Enter the not real steel
+  - 'Rule 1: Always talk about PPB'
+  - PPB > WWE
+  - Enter the bot zone
 --- !u!65 &135943534
 BoxCollider:
   m_ObjectHideFlags: 0

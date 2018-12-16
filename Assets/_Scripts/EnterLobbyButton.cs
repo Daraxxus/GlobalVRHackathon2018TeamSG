@@ -11,6 +11,8 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     [SerializeField] private float scaleTime = 20.0f;
     [SerializeField] private TextMeshProUGUI textMeshPro;
 
+    [SerializeField] private List<string> messagesThatCanShow = new List<string>();
+
     private Vector3 originalScale;
     private float scaledFactor;
 
@@ -35,23 +37,6 @@ public class EnterLobbyButton : VRTK_InteractableObject {
         base.StopUsing(usingObject);
         DeSelected();
     }
-    //   // Update is called once per frame
-    //   void Update () {
-    //	if (Input.GetKeyDown(KeyCode.X))
-    //       {
-    //           Selected();
-    //       }
-
-    //       if (Input.GetKeyDown(KeyCode.C))
-    //       {
-    //           DeSelected();
-    //       }
-
-    //       if (Input.GetKeyDown(KeyCode.V))
-    //       {
-    //           ChangeScene();
-    //       }
-    //}
 
     public void ChangeScene()
     {
@@ -66,7 +51,9 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     {
         isSelected = true;
         lightCluster.SetActive(true);
+        textMeshPro.text = messagesThatCanShow[Random.Range(0, messagesThatCanShow.Count)];
         textMeshPro.enabled = true;
+        
         if (isScaling)
         {
             StopAllCoroutines();
@@ -79,6 +66,7 @@ public class EnterLobbyButton : VRTK_InteractableObject {
     {
         isSelected = false;
         lightCluster.SetActive(false);
+        textMeshPro.text = messagesThatCanShow[Random.Range(0, messagesThatCanShow.Count)];
         textMeshPro.enabled = false;
         if (isScaling)
         {
