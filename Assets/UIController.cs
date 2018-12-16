@@ -24,6 +24,10 @@ public class UIController : MonoBehaviour
     private PlayerBoxer localPlayer;
     private bool isOne = false;
 
+    private bool isPoppingUp = false;
+    private Coroutine popup;
+    private float origin;
+
     private void Start()
     {
         if (instance == null)
@@ -153,13 +157,21 @@ public class UIController : MonoBehaviour
 
     public void PopText(string popText)
     {
-        StartCoroutine(PopUpText(popText));
+        if (isPoppingUp)
+        {
+            StopCoroutine(popup);
+            popupText.text = " ";
+            popupText.fontSize = origin;
+        }
+
+        popup = StartCoroutine(PopUpText(popText));
     }
 
     private IEnumerator PopUpText(string setText)
     {
+        isPoppingUp = true;
         popupText.text = setText;
-        float origin = popupText.fontSize;
+        origin = popupText.fontSize;
         float increment = popupText.fontSize + 10;
         while (popupText.fontSize < increment - 0.05f)
         {
@@ -177,6 +189,7 @@ public class UIController : MonoBehaviour
 
         popupText.fontSize = origin;
         popupText.text = "";
+        isPoppingUp = false;
     }
 
     private IEnumerator UpdateBar(float perc)
