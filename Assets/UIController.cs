@@ -114,7 +114,7 @@ public class UIController : MonoBehaviour
                 UpdateHpBar1(perc);
                 break;
             case GameManager.Players.Player2:
-                UpdateBar2(perc);
+                UpdateHpBar2(perc);
                 break;
             default:
                 break;
