@@ -1,9 +1,10 @@
-﻿using System.Collections;
+﻿using Photon.Pun;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIController : MonoBehaviour
+public class UIController : MonoBehaviourPun
 {
     public static UIController instance;
     [SerializeField] private float percent;
@@ -89,6 +90,12 @@ public class UIController : MonoBehaviour
 
     [ContextMenu("TICKKKK")]
     public void OnTick()
+    {
+        photonView.RPC("SendTick", RpcTarget.AllViaServer);
+    }
+
+    [PunRPC]
+    public void SendTick()
     {
         circleAnim.SetTrigger("TICK");
     }
